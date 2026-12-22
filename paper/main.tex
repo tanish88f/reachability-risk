@@ -6,7 +6,7 @@
 \title{Controlled Ruin Under Binding Constraints:\\ What Passive Distance Misses, and When It Matters}
 \author{Tanish Singh}
 \affiliation{Iowa State University\\[3pt]{\normalsize ORCID: \href{https://orcid.org/0009-0004-4755-6169}{0009-0004-4755-6169}\quad \href{mailto:tanish48@proton.me}{tanish48@proton.me}}}
-\date{Working paper, December 2026}
+\date{Working paper, version 0.2, December 2026}
 
 \begin{document}
 \maketitle
@@ -23,7 +23,7 @@ with real market or bank data. For a levered retail account it adds nothing to p
 overlay built on it loses to simpler rules. For stylized pension schemes driven by gilt yields it adds
 cross-sectional information. Much of that comes from the passive version of the same model. Once that is included, control
 adds nothing when the schemes cannot defend themselves and a small, clear amount when they can. For 4{,}584 U.S.\ banks and 226 failures it does not improve on standard ratios.
-The mechanism is real; as a forecasting tool the measure is not supported.
+The mechanism is real. As a forecasting tool the measure is not supported.
 \end{abstract}
 \begin{keywords}
 margin calls; controlled ruin; stochastic reachability; robust dynamic programming; pension funds; bank failure; negative results
@@ -45,15 +45,23 @@ stochastic reachability \citep{abate2008probabilistic}, it has been applied to p
 \citet{iyengar2005robust} and \citet{nilim2005robust}. That constraints and funding shape losses is the subject of a
 large literature \citep{brunnermeier2009market}. None of that is claimed here.
 
-This paper contributes three things.
-\begin{enumerate}[nosep]
-\item A formulation in which margin, funding, settlement and mandate constraints enter as the \emph{action set} of
-the ruin problem, with a short proof that passive statistics cannot determine the answer (Section~\ref{sec:model}).
-\item An exhaustive check of which axioms the measure satisfies in a solved multi-route model
-(Section~\ref{sec:axioms}).
-\item Three empirical tests with the failures reported in full (Section~\ref{sec:tests}). They locate where the extra
-machinery does not pay, which is most places.
-\end{enumerate}
+\paragraph{What is proved.}
+Margin, funding, settlement and mandate constraints enter as the \emph{action set} of the ruin problem. The smallest ruin probability then solves a
+standard recursion (Theorem~\ref{thm:bellman}), also when the model is uncertain (Theorem~\ref{thm:robust}). Passive statistics cannot determine the
+answer (Proposition~\ref{prop:insuff}). An exhaustive check of one solved model shows which axioms the measure satisfies (Section~\ref{sec:axioms}).
+
+\paragraph{What the data show.}
+Fig.~\ref{fig:summary} gives the main results. Institutions with the same distance and the same passive ruin can have very different controlled ruin. In three empirical tests
+(Section~\ref{sec:tests}) that difference is worth little. It adds nothing for a retail account and nothing for U.S.\ banks. For stylized pension schemes control adds a small, clear amount, and only for
+the outcome in which the schemes can act. All failures are reported.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/summary.pdf}
+\caption{The main results. (a) Model probability of ruin with no action and with the best allowed defense under an adverse model, for Silicon Valley Bank at the end of 2022, the same bank with all securities
+available for sale, and two pension schemes that differ only in how fast their assets settle (averages over all dates). (b) Within-date $R^2$ added by the passive model to standard headroom measures, and by control
+to the passive model. (c) How well four measures rank failing banks. A value of 0.5 is chance.}
+\label{fig:summary}
+\end{figure*}
 
 \section{The model}\label{sec:model}
 
@@ -154,8 +162,15 @@ Quasi-convexity under merger & no & 0.00007 & 18\\\bottomrule
 \end{tabular}
 \end{table}
 
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figs/midpoint.pdf}
+\caption{Halfway can be worse. Robust ruin in the solved model against collateral held today, for three amounts of cash in transit. Scheme A has little
+collateral and cash on its way. Scheme B has collateral and nothing on its way. The scheme halfway between them is riskier than both.}
+\label{fig:midpoint}
+\end{figure}
+
 Quasi-convexity is the property whose failure matters: the midpoint of two balance sheets can be riskier than either.
-In the worst case found, ruin is 0.223 at the midpoint and at most 0.205 at the ends. One of the two has enough
+In the worst case found, ruin is 0.223 at the midpoint and at most 0.205 at the ends (Fig.~\ref{fig:midpoint}). One of the two has enough
 collateral to absorb the call. The other has cash arriving in time. Halfway between them is a balance sheet with neither. Merging
 whole institutions, which also adds up their routes, almost never produces this. So the measure is an ordering of balance
 sheets that respects resources and ignores size. It should not be used to set capital by averaging.
@@ -213,7 +228,7 @@ All the tests against the baseline pass, but the row for passive ruin changes wh
 than the controlled one for the first outcome and more than half as much for the second. Most of the improvement therefore
 comes from putting the buffer and current volatility through a nonlinear model.
 
-The last three rows isolate control. They were added after the other results were known. When schemes cannot defend themselves, the controlled value adds nothing to the
+The last three rows isolate control (Fig.~\ref{fig:summary}(b)). They were added after the other results were known. When schemes cannot defend themselves, the controlled value adds nothing to the
 passive one, as it should. When they can, it adds 0.007 to $R^2$, and the passive value then enters with a negative sign.
 So the controlled value carries information about control, in the one place where control matters, and the amount is small. The
 schemes were built to differ in settlement speed, and the second outcome is itself produced by a simulated waterfall, so this is a
@@ -230,10 +245,10 @@ The third setting is out of my hands: every FDIC-insured bank with more than \$3
 accounting class, capital and uninsured deposits from the quarterly reports. Securities held to maturity count as slow,
 because selling them forces the loss through capital.
 
-The mechanism is easy to see on one balance sheet. Silicon Valley Bank at the end of 2022 has robust ruin 0.90. A twin that is identical
+The mechanism is easy to see on one balance sheet (Fig.~\ref{fig:summary}(a)). Silicon Valley Bank at the end of 2022 has robust ruin 0.90. A twin that is identical
 except that all its securities are available for sale has 0.10. Passive ruin is the same for both.
 
-It does not carry over to the panel (Table~\ref{tab:bank}). In the 2006--2013 wave, which has nearly all the failures, the score is close to
+It does not carry over to the panel (Table~\ref{tab:bank} and Fig.~\ref{fig:summary}(c)). In the 2006--2013 wave, which has nearly all the failures, the score is close to
 chance, and capital and non-performing loans rank banks far better. Those were credit losses, and this is
 a liquidity model. In 2019--2024 the area under the curve is 0.92, but on four failures, and the uninsured deposit
 share alone reaches 0.98. In a within-quarter regression on 177{,}469 observations that includes the standard ratios, the score adds $2\times10^{-6}$
@@ -269,9 +284,10 @@ The retail account and the pension schemes are constructed, so only the prices a
 run process for every bank. Market-wide feedback, where many institutions use the same route at once, is implemented in the
 code but not tested here.
 
-\section*{Reproducibility}
-Code, tests, saved results and the scripts that rebuild each table are at
-\url{https://github.com/tanish88f/reachability-risk}. Market series and bank reports are downloaded from their publishers and are not redistributed.
+\section*{Data and code}
+Code, tests, saved results and the scripts behind each table and figure are at
+\href{https://github.com/tanish88f/reachability-risk}{github.com/tanish88f/reachability-risk} and archived at
+\href{https://doi.org/10.6084/m9.figshare.35469007}{doi.org/10.6084/m9.figshare.35469007}. Market series and bank reports are downloaded from their publishers and are not redistributed.
 
 \section*{Use of AI tools}
 The author used AI tools under their direction in conducting the research and preparing this manuscript. The author takes

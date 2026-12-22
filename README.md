@@ -5,7 +5,7 @@ survives because it can act in time and the other cannot. This project computes 
 ruin an institution can reach with the actions its constraints allow, and tests whether that number is worth
 having.
 
-![Left: in the model, Silicon Valley Bank at the end of 2022 has a 96% chance of ruin if it does nothing and 90% if it defends itself. With the same bonds available for sale it is 96% and 10%. Right: for pension schemes, control adds nothing when they cannot defend themselves and 0.69 points of R-squared when they can.](figures/summary.png)
+![Three panels. a: in the model, Silicon Valley Bank at the end of 2022 has a 96% chance of ruin if it does nothing and 90% if it defends itself. With the same bonds available for sale it is 96% and 10%. b: for pension schemes, control adds nothing when they cannot act and 0.69 points of R-squared when they can. c: ranking of failed banks, where the controlled ruin measure is near chance in 2006–2013 and simple ratios do far better.](figures/summary.png)
 
 **The mechanism is real. As a forecasting tool the measure is not supported.** It failed two of three tests
 on market and bank data, and passed the third only for ranking stylized schemes on a given day.
@@ -43,7 +43,7 @@ balance sheets can be riskier than either. It orders balance sheets. It is not a
 | Ten stylized pension schemes on UK gilt yields | It ranks schemes within a date. Much of that comes from the passive model. As a timing signal it fails 119 of 120 tests. |
 | 4,584 U.S. banks, 226 failures | It adds nothing to standard ratios (p = 0.64). In 2019–2024 it ranks failures well, but there are only four. |
 
-The right panel of the figure separates control from the rest of the model. Control adds information only for
+Panel b of the figure separates control from the rest of the model. Control adds information only for
 the outcome in which the schemes act. That outcome is simulated, so this checks that the model measures what
 it claims to. It is not evidence about real schemes. I ran this check after seeing the other results.
 
@@ -52,7 +52,7 @@ it claims to. It is not evidence about real schemes. I ran this check after seei
 ```bash
 pip install -e ".[dev,alpha]"
 python -m pytest                      # under a minute
-python plots.py                       # the figure above
+python plots.py                       # the figures
 python run_within_date_check.py       # control against the passive model, a few seconds
 python -m reachability_risk.cli crucible --seed 2026 --paths 20000 --output crucible.json
 ```

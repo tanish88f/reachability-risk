@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the paper and the software release."
 title: "Controlled Ruin Under Binding Constraints: What Passive Distance Misses, and When It Matters"
 type: software
-version: "0.1.0"
+version: "0.2.0"
 authors:
   - given-names: "Tanish"
     family-names: "Singh"
