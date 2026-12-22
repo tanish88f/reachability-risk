@@ -1,49 +1,16 @@
-\documentclass[11pt]{article}
-\usepackage{cmap}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage[margin=1.15in]{geometry}
-\usepackage{booktabs,array}
-\usepackage{graphicx}
-\usepackage{caption}
-\usepackage{enumitem}
-\usepackage{microtype}
-\usepackage[authoryear,round,semicolon]{natbib}
-\usepackage[hidelinks,breaklinks=true]{hyperref}
-\captionsetup{font=small,labelfont=bf,labelsep=period}
-\captionsetup[table]{position=above}
-\setlength{\emergencystretch}{3em}
-\clubpenalty=9000 \widowpenalty=9000
-\theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{corollary}{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-\newtheorem{assumption}{Assumption}
-\newtheorem{example}{Example}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\Prob}{\mathbb{P}}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Corr}{Corr}
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{twocolumn}
+\hypersetup{pdftitle={Controlled Ruin Under Binding Constraints},pdfauthor={Tanish Singh}}
 
 \title{Controlled Ruin Under Binding Constraints:\\ What Passive Distance Misses, and When It Matters}
-\author{Tanish Singh\\ \normalsize Iowa State University\\ \normalsize\texttt{tanish48@proton.me}}
+\author{Tanish Singh}
+\affiliation{Iowa State University\\[3pt]{\normalsize ORCID: \href{https://orcid.org/0009-0004-4755-6169}{0009-0004-4755-6169}\quad \href{mailto:tanish48@proton.me}{tanish48@proton.me}}}
 \date{Working paper, December 2026}
 
-\pdfsuppressptexinfo=-1 % keep local file paths out of the PDF
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent
 Two institutions can sit equally far from a margin call, hold the same assets, and face the same shocks, yet one
 survives because it can act in time and the other cannot. I study the smallest probability of ruin an
 institution can reach using only the actions its constraints allow, a finite-horizon stochastic reachability
@@ -57,6 +24,10 @@ cross-sectional information. Much of that comes from the passive version of the 
 adds nothing when the schemes cannot defend themselves and a small, clear amount when they can. For 4{,}584 U.S.\ banks and 226 failures it does not improve on standard ratios.
 The mechanism is real; as a forecasting tool the measure is not supported.
 \end{abstract}
+\begin{keywords}
+margin calls; controlled ruin; stochastic reachability; robust dynamic programming; pension funds; bank failure; negative results
+\end{keywords}
+\jel{C61; G01; G21; G23}
 
 \section{Introduction}
 
@@ -171,7 +142,7 @@ grid and checked every pair of states, with all mixtures placed exactly on grid 
 
 \begin{table}[t]\centering\small
 \caption{Axioms checked on a solved multi-route model (robust values).}\label{tab:axioms}
-\begin{tabular}{lccr}\toprule
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lccr@{}}\toprule
 Property & Holds & Largest violation & Comparisons\\\midrule
 More resources never raise ruin & yes & 0 & 918\\
 Scale invariance & yes & 0 & 1\\
@@ -220,7 +191,7 @@ assets, but in one the assets settle a step later. As Proposition~\ref{prop:insu
 Table~\ref{tab:ldi} reports the within-date test. All variables are demeaned by date, so only the ranking of schemes on a given day matters, and
 the baseline already includes a headroom measure that counts fast-settling assets only.
 
-\begin{table}[t]\centering\small
+\begin{table*}[t]\centering\small
 \caption{Pension schemes: incremental $R^2$ within date, over a baseline of headroom measures. $n=10{,}430$. The first
 outcome assumes no defense. The second applies a fixed operating waterfall. The last three rows add one model to a baseline that
 already holds the other; $t$ statistics in parentheses allow for correlation within dates and over 8 weeks.}\label{tab:ldi}
@@ -235,7 +206,7 @@ Controlled, nominal, given passive & 0.0003 ($0.7$) & 0.0069 ($3.5$)\\
 Controlled, robust, given passive & 0.0000 ($-0.3$) & 0.0046 ($3.5$)\\
 Passive, given controlled, nominal & 0.0043 ($2.9$) & 0.0017 ($-2.3$)\\\bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 All the tests against the baseline pass, but the row for passive ruin changes what they mean. A model that never acts adds more
 than the controlled one for the first outcome and more than half as much for the second. Most of the improvement therefore
@@ -270,7 +241,7 @@ to $R^2$ ($p=0.64$).
 \begin{table}[t]\centering\small
 \caption{Banks: area under the ROC curve for failure within four quarters, ranking within quarter. Signs were fixed in
 advance, so values below 0.5 are possible. $^{*}$A bank can enter two periods, so the counts do not add.}\label{tab:bank}
-\begin{tabular}{lcccc}\toprule
+\begin{tabular}{@{}lcccc@{}}\toprule
 & All & 2006--2013 & 2014--2018 & 2019--2024\\\midrule
 Failed banks$^{*}$ & 226 & 217 & 7 & 4\\\midrule
 Controlled ruin, robust & 0.550 & 0.523 & 0.592 & 0.920\\
@@ -297,7 +268,7 @@ The retail account and the pension schemes are constructed, so only the prices a
 run process for every bank. Market-wide feedback, where many institutions use the same route at once, is implemented in the
 code but not tested here.
 
-\section*{Code and data}
+\section*{Reproducibility}
 Code, tests, saved results and the scripts that rebuild each table are at
 \url{https://github.com/tanish88f/reachability-risk}. Market series and bank reports are downloaded from their publishers and are not redistributed.
 

@@ -1,0 +1,124 @@
+%% Two-column layout: US letter, 7in x 9in text block, 3.39in columns, 9pt Times, numbered references.
+%% Use with \documentclass[10pt,twocolumn,letterpaper]{article}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{twocolumn}[2026/12/22 Two-column paper layout]
+\RequirePackage[letterpaper,textwidth=7in,textheight=9in,left=0.75in,top=1.0in,
+  columnsep=0.22in,headheight=0pt,headsep=0pt,footskip=0.35in]{geometry}
+\pagestyle{plain}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt plus 0.5pt}
+\flushbottom
+
+\RequirePackage{cmap}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amsthm,mathtools}
+\RequirePackage{newtxtext,newtxmath}
+\RequirePackage{microtype}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{9}{10.5}%
+  \abovedisplayskip 6pt plus 2pt minus 3pt \belowdisplayskip \abovedisplayskip
+  \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 4pt plus 2pt minus 2pt
+  \let\@listi\@listI}
+\renewcommand\small{\@setfontsize\small{8}{9.5}%
+  \abovedisplayskip 5pt plus 2pt minus 2pt \belowdisplayskip \abovedisplayskip
+  \abovedisplayshortskip 1pt plus 1pt \belowdisplayshortskip 3pt plus 1pt minus 1pt}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{7}{8}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{6}{7}}
+\renewcommand\tiny{\@setfontsize\tiny{5}{6}}
+\renewcommand\large{\@setfontsize\large{10}{12}}
+\renewcommand\Large{\@setfontsize\Large{11.5}{14}}
+\renewcommand\LARGE{\@setfontsize\LARGE{14}{17}}
+\normalsize
+
+% title block, abstract and keywords
+\def\affiliation#1{\gdef\@affiliation{#1}}\def\@affiliation{}
+\def\@maketitle{%
+  \vbox to 0pt{}\vskip 0.12in
+  \begin{center}
+    {\Large\bfseries\MakeUppercase{\@title}\par}\vskip 0.17in
+    {\large\itshape \@author\par}\vskip 0.10in
+    {\large \@affiliation\par}\vskip 0.08in
+    {\normalsize \@date\par}
+  \end{center}\vskip 0.22in}
+\def\ps@firstpage{\let\@mkboth\@gobbletwo\let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\reset@font\hfil\parbox[t]{\textwidth}{\centering\thepage\par\vspace{3pt}%
+    {\scriptsize \copyright~2026 Tanish Singh. This paper is available under the Creative Commons Attribution 4.0
+    International licence (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).\par}}\hfil}%
+  \let\@evenfoot\@oddfoot}
+\renewcommand\maketitle{\twocolumn[\@maketitle]\thispagestyle{firstpage}\global\let\maketitle\relax}
+\renewenvironment{abstract}{%
+  \begin{center}\normalsize\bfseries ABSTRACT\end{center}\vspace{-2pt}\noindent\ignorespaces}{\par\smallskip}
+\newenvironment{keywords}{\noindent\textbf{\textit{Keywords}}\textbf{---}\ignorespaces}{\par\smallskip}
+\newcommand\jel[1]{\noindent\textbf{\textit{JEL}}\textbf{---}#1\par\medskip}
+\makeatother
+
+% headings
+\RequirePackage{titlesec}
+\titleformat{\section}{\normalfont\normalsize\bfseries\filcenter}{\thesection.}{0.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{8pt plus 2pt minus 1pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 2pt minus 1pt}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{5pt plus 2pt minus 1pt}{0.5em}
+
+\makeatletter
+\g@addto@macro\appendix{%
+  \titleformat{\section}{\normalfont\normalsize\bfseries\filcenter}{\appendixname\ \thesection.}{0.5em}{\MakeUppercase}}
+\makeatother
+
+% statements: bold head, italic body
+\newtheoremstyle{statement}{5pt plus 2pt minus 1pt}{5pt plus 2pt minus 1pt}{\itshape}{}{\bfseries}{}{0.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{statement}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep4pt plus2pt\trivlist\item[\hskip\labelsep\itshape #1.]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\AddToHook{env/enumerate/before}{\if@inlabel\leavevmode\par\fi}
+\makeatother
+\renewcommand{\qedsymbol}{$\square$}
+
+% lists, floats, captions, tables
+\RequirePackage{enumitem}
+\setlist[itemize]{label=\textbullet,leftmargin=1.6em,itemsep=3pt plus 1pt,topsep=4pt plus 2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.9em,itemsep=2pt plus 1pt,topsep=4pt plus 2pt,parsep=0pt}
+\RequirePackage{graphicx,booktabs,array}
+\RequirePackage[font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=true,skip=6pt]{caption}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{position=top}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\floatsep}{10pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 3pt minus 3pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+
+% numbered references and links
+\RequirePackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{2pt plus 1pt}
+\renewcommand{\bibfont}{\normalsize}
+\RequirePackage[hidelinks,breaklinks=true,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000 \widowpenalty=9000
+
+% a heading never sits at the foot of a column
+\RequirePackage{needspace,etoolbox}
+\AtBeginDocument{\pretocmd{\section}{\needspace{5\baselineskip}}{}{}\pretocmd{\subsection}{\needspace{4\baselineskip}}{}{}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\pdfsuppressptexinfo=-1 % keep local file paths out of the PDF
+\endinput

@@ -106,5 +106,5 @@ To cite this work, see [CITATION.cff](CITATION.cff).
 
 ---
 
-Tanish Singh · Iowa State University · Code released under the [MIT License](LICENSE). The paper and its
+© 2026 Tanish Singh · Iowa State University · Code released under the [MIT License](LICENSE). The paper and its
 figures are © Tanish Singh, available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
