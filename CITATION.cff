@@ -19,7 +19,7 @@ keywords:
 abstract: >-
   Code, saved results and paper on the smallest ruin probability an institution can reach under its
   constraints, with three empirical tests, two of which it fails.
-doi: "10.6084/m9.figshare.35469007"
+# reserved, not active yet: doi: "10.6084/m9.figshare.35469007"
 preferred-citation:
   type: article
   status: preprint
@@ -29,5 +29,5 @@ preferred-citation:
       family-names: "Singh"
       orcid: "https://orcid.org/0009-0004-4755-6169"
   year: 2026
-  journal: "Figshare preprint"
-  doi: "10.6084/m9.figshare.35469004"
+  url: "https://github.com/tanish88f/reachability-risk"
+  # reserved, not active yet: doi: "10.6084/m9.figshare.35469004"
