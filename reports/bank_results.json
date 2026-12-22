@@ -1,0 +1,269 @@
+{
+  "auc_gaps": {
+    "credit-wave vs leverage_ratio": {
+      "auc_gap": -0.379878541,
+      "ci_high": -0.3364150943,
+      "ci_low": -0.4231866903,
+      "p_value": 1.0
+    },
+    "credit-wave vs nonperforming_ratio": {
+      "auc_gap": -0.3958781093,
+      "ci_high": -0.3573339174,
+      "ci_low": -0.4363993875,
+      "p_value": 1.0
+    },
+    "credit-wave vs uninsured_share": {
+      "auc_gap": 0.1819572613,
+      "ci_high": 0.2184307743,
+      "ci_low": 0.1435494034,
+      "p_value": 0.0
+    },
+    "liquidity-wave vs leverage_ratio": {
+      "auc_gap": 0.0173472847,
+      "ci_high": 0.1705667504,
+      "ci_low": -0.0900477966,
+      "p_value": 0.3630136986
+    },
+    "liquidity-wave vs nonperforming_ratio": {
+      "auc_gap": 0.5005846435,
+      "ci_high": 0.719582953,
+      "ci_low": 0.2607646848,
+      "p_value": 0.0
+    },
+    "liquidity-wave vs uninsured_share": {
+      "auc_gap": -0.0596883475,
+      "ci_high": 0.006318589,
+      "ci_low": -0.1163991627,
+      "p_value": 0.9863013699
+    }
+  },
+  "coverage": {
+    "credit-wave": {
+      "distinct_failures": 217,
+      "failure_rows": 821,
+      "rows": 70134
+    },
+    "liquidity-wave": {
+      "distinct_failures": 4,
+      "failure_rows": 16,
+      "rows": 58278
+    },
+    "quiet": {
+      "distinct_failures": 7,
+      "failure_rows": 22,
+      "rows": 44120
+    }
+  },
+  "discrimination": {
+    "afs_ratio": {
+      "credit-wave": 0.6401391204,
+      "liquidity-wave": 0.6530789794,
+      "pooled": 0.6426912422,
+      "quiet": 0.7704446501
+    },
+    "bank_nominal_ruin": {
+      "credit-wave": 0.5228125877,
+      "liquidity-wave": 0.9187570801,
+      "pooled": 0.550208097,
+      "quiet": 0.5920125217
+    },
+    "bank_passive_ruin": {
+      "credit-wave": 0.3298326434,
+      "liquidity-wave": 0.8449718513,
+      "pooled": 0.3503699117,
+      "quiet": 0.2897065008
+    },
+    "bank_robust_ruin": {
+      "credit-wave": 0.5227308652,
+      "liquidity-wave": 0.9203747726,
+      "pooled": 0.5501417758,
+      "quiet": 0.5919316069
+    },
+    "brokered_share": {
+      "credit-wave": 0.7044756893,
+      "liquidity-wave": 0.5909778574,
+      "pooled": 0.694590922,
+      "quiet": 0.5443385968
+    },
+    "equity_ratio": {
+      "credit-wave": 0.9054988498,
+      "liquidity-wave": 0.7984018905,
+      "pooled": 0.9021091767,
+      "quiet": 0.9547244421
+    },
+    "htm_ratio": {
+      "credit-wave": 0.3909281368,
+      "liquidity-wave": 0.9315023085,
+      "pooled": 0.3463605295,
+      "quiet": 0.5339806176
+    },
+    "htm_share_of_securities": {
+      "credit-wave": 0.4024682306,
+      "liquidity-wave": 0.9065548701,
+      "pooled": 0.3591477016,
+      "quiet": 0.5742957401
+    },
+    "immediate_ratio": {
+      "credit-wave": 0.359165689,
+      "liquidity-wave": 0.5464711132,
+      "pooled": 0.3623624269,
+      "quiet": 0.3119699306
+    },
+    "leverage_ratio": {
+      "credit-wave": 0.9026094062,
+      "liquidity-wave": 0.9030274879,
+      "pooled": 0.9022475122,
+      "quiet": 0.9897181484
+    },
+    "loans_ratio": {
+      "credit-wave": 0.5581777242,
+      "liquidity-wave": 0.3641706859,
+      "pooled": 0.5538071557,
+      "quiet": 0.5438017185
+    },
+    "log_assets": {
+      "credit-wave": 0.536622667,
+      "liquidity-wave": 0.9688390375,
+      "pooled": 0.5460145666,
+      "quiet": 0.5962664767
+    },
+    "nonperforming_ratio": {
+      "credit-wave": 0.9186089745,
+      "liquidity-wave": 0.4197901291,
+      "pooled": 0.9082989301,
+      "quiet": 0.9855724234
+    },
+    "securities_ratio": {
+      "credit-wave": 0.324673062,
+      "liquidity-wave": 0.6976052144,
+      "pooled": 0.3292349378,
+      "quiet": 0.186420019
+    },
+    "uninsured_share": {
+      "credit-wave": 0.3407736039,
+      "liquidity-wave": 0.98006312,
+      "pooled": 0.3502233412,
+      "quiet": 0.2027338902
+    }
+  },
+  "named_cases": {
+    "FIRST REPUBLIC BANK": {
+      "bank_robust_ruin": 0.9088353414,
+      "equity_ratio": 0.2626506024,
+      "htm_share_of_securities": 0.9489959839,
+      "leverage_ratio": 0.0815261044,
+      "peers": 2490,
+      "report_date": "2023-03-31",
+      "uninsured_share": 0.9076305221
+    },
+    "INDYMAC BANK": {
+      "bank_robust_ruin": 0.809204647,
+      "equity_ratio": 0.0013404826,
+      "htm_share_of_securities": 0.9606791778,
+      "leverage_ratio": 0.0071492404,
+      "peers": 2238,
+      "report_date": "2008-06-30",
+      "uninsured_share": 0.1425379803
+    },
+    "SIGNATURE BANK": {
+      "bank_robust_ruin": 0.9759711654,
+      "equity_ratio": 0.2426912295,
+      "htm_share_of_securities": 0.7873448138,
+      "leverage_ratio": 0.2018422107,
+      "peers": 2497,
+      "report_date": "2022-12-31",
+      "uninsured_share": 0.9927913496
+    },
+    "SILICON VALLEY BANK": {
+      "bank_robust_ruin": 0.9459351221,
+      "equity_ratio": 0.2607128554,
+      "htm_share_of_securities": 0.9299158991,
+      "leverage_ratio": 0.0596716059,
+      "peers": 2497,
+      "report_date": "2022-12-31",
+      "uninsured_share": 0.9947937525
+    },
+    "WASHINGTON MUTUAL BANK": {
+      "bank_robust_ruin": 0.7931188561,
+      "equity_ratio": 0.2260947274,
+      "htm_share_of_securities": 0.6840929401,
+      "leverage_ratio": 0.117515639,
+      "peers": 2238,
+      "report_date": "2008-06-30",
+      "uninsured_share": 0.4222520107
+    }
+  },
+  "nested": {
+    "credit-wave": {
+      "delta_r2": 7.8142e-06,
+      "hac_t": -0.626597443,
+      "n": 68932,
+      "partial_r2": 8.8498e-06,
+      "restricted_r2": 0.1170128535,
+      "wald_p": 0.5309231449
+    },
+    "liquidity-wave": {
+      "delta_r2": 0.0001820327,
+      "hac_t": 1.5399605267,
+      "n": 57242,
+      "partial_r2": 0.0001833276,
+      "restricted_r2": 0.0070630785,
+      "wald_p": 0.1235699755
+    },
+    "pooled": {
+      "delta_r2": 1.9944e-06,
+      "hac_t": 0.4692889005,
+      "n": 177469,
+      "partial_r2": 2.1769e-06,
+      "restricted_r2": 0.0838381838,
+      "wald_p": 0.6388631479
+    },
+    "quiet": {
+      "delta_r2": 0.0001029985,
+      "hac_t": 1.2226449712,
+      "n": 43329,
+      "partial_r2": 0.0001057196,
+      "restricted_r2": 0.0257392257,
+      "wald_p": 0.2214638197
+    }
+  },
+  "provenance": {
+    "banks": 4584,
+    "data_manifest_hash": "f4147320e94927d4e709191c62edc76d6b0deb1d25cef079b201a17b7d48450c",
+    "distinct_failures": 226,
+    "fitted_parameters": 0,
+    "panel_digest": "17095bdeda8b60412b2249c6a50078426f108283e653a9b2d3bd91ead9db8857",
+    "quarters": 80,
+    "rows": 180697
+  },
+  "twin_experiment": {
+    "Silicon Valley Bank, as reported": {
+      "buffer": 0.0798809874,
+      "fast_capacity": 0.0663568329,
+      "passive_ruin": 0.9576789781,
+      "robust_ruin": 0.9016801615,
+      "securities_ratio": 0.5612,
+      "slow_capacity": 0.5522152439
+    },
+    "Twin: same book, all available-for-sale": {
+      "buffer": 0.0798809874,
+      "fast_capacity": 0.6185720768,
+      "passive_ruin": 0.9576789781,
+      "robust_ruin": 0.098800156,
+      "securities_ratio": 0.5612,
+      "slow_capacity": 0.0
+    }
+  },
+  "verdict": {
+    "adds_beyond_baselines": false,
+    "beats_best_scalar_where_powered": false,
+    "headline": "NOT SUPPORTED: the score does not beat the scalar baselines where the sample has power, and adds nothing to them anywhere.",
+    "reasoning": [
+      "In the era with statistical power \u2014 217 distinct failures \u2014 the score's AUC is 0.523, against 0.919 for the best scalar. That era's failures were credit losses on commercial real estate, and this is a liquidity model, so the gap was predicted in advance rather than discovered.",
+      "In the era where the mechanism does apply, the score reaches an AUC of 0.920 \u2014 but that era contains 4 distinct failures, so it establishes nothing in either direction.",
+      "It also loses there to uninsured deposit share, one of its own two ingredients, by 0.060 of AUC.",
+      "The well-powered question is the nested one, and it is unambiguous: across 177,469 within-quarter observations the score's incremental R-squared is 1.99e-06 with a Wald p-value of 0.639. It adds nothing to the scalars.",
+      "The twin experiment in section 1 remains valid as a demonstration that the mechanism is real and that scalars cannot see it. It is an illustration, not evidence of decision value."
+    ]
+  }
+}

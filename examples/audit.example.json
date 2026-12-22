@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "illustrative-ldi-001",
+  "as_of": "2026-07-19T09:00:00Z",
+  "horizon_days": 30,
+  "decision_step_count": 120,
+  "model_version": "0.1.0-research",
+  "scenario_set_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "status": "sensitivity_only",
+  "failure_definition": {
+    "event": "enforced wealth reaches or falls below the survival threshold, or a hard institutional constraint is breached",
+    "threshold": 50.0,
+    "threshold_inclusive": true,
+    "hard_constraints": [
+      "survival",
+      "margin",
+      "funding",
+      "collateral",
+      "redemption",
+      "leverage",
+      "mandate_lower",
+      "mandate_upper",
+      "cash"
+    ],
+    "grace_period_steps": 0,
+    "enforcement_timing": "initial non-redemption checks; pre-trade non-redemption checks; post-accrual redemption and all post-shock checks"
+  },
+  "base_currency": "GBP",
+  "amount_units": "millions_of_base_currency",
+  "policy_class": "robust_non_anticipating_markov",
+  "ambiguity_convention": "sensitivity_envelope",
+  "nominal_model_in_ambiguity_set": true,
+  "passive_policy_in_nominal_policy_class": true,
+  "passive_policy": {
+    "id": "hold-and-meet-contractual-cashflows",
+    "version": "1.0.0",
+    "specification_hash": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+    "description": "Freeze risky holdings; execute no discretionary defense; settle declared contractual drains."
+  },
+  "probability_bounds": {
+    "passive_failure": {
+      "lower": 0.24,
+      "upper": 0.35
+    },
+    "nominal_min_failure": {
+      "lower": 0.07,
+      "upper": 0.16
+    },
+    "robust_min_failure": {
+      "lower": 0.12,
+      "upper": 0.26
+    },
+    "robust_defense_success": {
+      "lower": 0.74,
+      "upper": 0.88
+    }
+  },
+  "binding_constraints": [
+    {
+      "id": "margin-cash-30d",
+      "label": "variation margin plus collateral haircut",
+      "marginal_effect": 0.09,
+      "sensitivity_low": 0.05,
+      "sensitivity_high": 0.16
+    }
+  ],
+  "critical_bottlenecks": [
+    {
+      "id": "gilt-repo-cash-t1",
+      "label": "rates futures / repo collateral route",
+      "marginal_effect": 0.07,
+      "sensitivity_low": 0.03,
+      "sensitivity_high": 0.14
+    }
+  ],
+  "uncertainty": {
+    "method": "illustrative rectangular stress envelope",
+    "target_metric": "robust_min_failure_probability",
+    "lower": 0.12,
+    "upper": 0.26,
+    "dominant_sources": [
+      "haircut response",
+      "repo route capacity",
+      "governance latency"
+    ]
+  },
+  "warnings": [
+    "Illustrative values only; not calibrated to a real institution.",
+    "Status is sensitivity_only; point recommendations and automated execution are intentionally omitted."
+  ]
+}

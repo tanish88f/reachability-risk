@@ -1,0 +1,64 @@
+{
+  "breach, no defense": {
+    "baseline_r2": 0.111138,
+    "add passive": {
+      "delta_r2": 0.038291,
+      "t": 9.033895
+    },
+    "add controlled, nominal": {
+      "delta_r2": 0.034261,
+      "t": 7.914346
+    },
+    "add controlled, robust": {
+      "delta_r2": 0.033782,
+      "t": 8.193333
+    },
+    "add controlled, nominal, given passive": {
+      "delta_r2": 0.000315,
+      "t": 0.704398
+    },
+    "add passive, given controlled, nominal": {
+      "delta_r2": 0.004345,
+      "t": 2.920093
+    },
+    "add controlled, robust, given passive": {
+      "delta_r2": 4.1e-05,
+      "t": -0.2753
+    },
+    "add passive, given controlled, robust": {
+      "delta_r2": 0.00455,
+      "t": 3.041866
+    }
+  },
+  "breach, fixed waterfall": {
+    "baseline_r2": 0.043308,
+    "add passive": {
+      "delta_r2": 0.006868,
+      "t": 3.892403
+    },
+    "add controlled, nominal": {
+      "delta_r2": 0.012122,
+      "t": 4.198441
+    },
+    "add controlled, robust": {
+      "delta_r2": 0.010011,
+      "t": 4.124724
+    },
+    "add controlled, nominal, given passive": {
+      "delta_r2": 0.006915,
+      "t": 3.505296
+    },
+    "add passive, given controlled, nominal": {
+      "delta_r2": 0.00166,
+      "t": -2.309873
+    },
+    "add controlled, robust, given passive": {
+      "delta_r2": 0.00464,
+      "t": 3.492453
+    },
+    "add passive, given controlled, robust": {
+      "delta_r2": 0.001497,
+      "t": -2.549909
+    }
+  }
+}

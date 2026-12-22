@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper and the software release."
+title: "Controlled Ruin Under Binding Constraints: What Passive Distance Misses, and When It Matters"
+type: software
+version: "0.1.0"
+authors:
+  - given-names: "Tanish"
+    family-names: "Singh"
+    affiliation: "Iowa State University"
+    orcid: "https://orcid.org/0009-0004-4755-6169"
+license: MIT
+repository-code: "https://github.com/tanish88f/reachability-risk"
+keywords:
+  - ruin probability
+  - stochastic reachability
+  - liquidity risk
+  - margin and collateral
+  - bank failures
+abstract: >-
+  Code, saved results and paper on the smallest ruin probability an institution can reach under its
+  constraints, with three empirical tests, two of which it fails.

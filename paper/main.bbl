@@ -1,0 +1,60 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abate et~al.(2008)Abate, Prandini, Lygeros, and
+  Sastry]{abate2008probabilistic}
+Alessandro Abate, Maria Prandini, John Lygeros, and Shankar Sastry.
+\newblock Probabilistic reachability and safety for controlled discrete time
+  stochastic hybrid systems.
+\newblock \emph{Automatica}, 44\penalty0 (11):\penalty0 2724--2734, 2008.
+\newblock \doi{10.1016/j.automatica.2008.03.027}.
+
+\bibitem[Artzner et~al.(1999)Artzner, Delbaen, Eber, and
+  Heath]{artzner1999coherent}
+Philippe Artzner, Freddy Delbaen, Jean-Marc Eber, and David Heath.
+\newblock Coherent measures of risk.
+\newblock \emph{Mathematical Finance}, 9\penalty0 (3):\penalty0 203--228, 1999.
+\newblock \doi{10.1111/1467-9965.00068}.
+
+\bibitem[Brunnermeier and Pedersen(2009)]{brunnermeier2009market}
+Markus~K. Brunnermeier and Lasse~Heje Pedersen.
+\newblock Market liquidity and funding liquidity.
+\newblock \emph{The Review of Financial Studies}, 22\penalty0 (6):\penalty0
+  2201--2238, 2009.
+\newblock \doi{10.1093/rfs/hhn098}.
+
+\bibitem[Iyengar(2005)]{iyengar2005robust}
+Garud~N. Iyengar.
+\newblock Robust dynamic programming.
+\newblock \emph{Mathematics of Operations Research}, 30\penalty0 (2):\penalty0
+  257--280, 2005.
+\newblock \doi{10.1287/moor.1040.0129}.
+
+\bibitem[Nilim and El~Ghaoui(2005)]{nilim2005robust}
+Arnab Nilim and Laurent El~Ghaoui.
+\newblock Robust control of {M}arkov decision processes with uncertain
+  transition matrices.
+\newblock \emph{Operations Research}, 53\penalty0 (5):\penalty0 780--798, 2005.
+\newblock \doi{10.1287/opre.1050.0216}.
+
+\bibitem[Pola and Pola(2012)]{pola2009stochastic}
+Giordano Pola and Gianni Pola.
+\newblock A stochastic reachability approach to portfolio construction in
+  finance industry.
+\newblock \emph{IEEE Transactions on Control Systems Technology}, 20\penalty0
+  (1):\penalty0 189--195, 2012.
+\newblock arXiv:0907.3301, 2009.
+
+\bibitem[Young(2004)]{young2004optimal}
+Virginia~R. Young.
+\newblock Optimal investment strategy to minimize the probability of lifetime
+  ruin.
+\newblock \emph{North American Actuarial Journal}, 8\penalty0 (4):\penalty0
+  106--126, 2004.
+\newblock \doi{10.1080/10920277.2004.10596174}.
+
+\end{thebibliography}

@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "axiom": "monotonicity in resources",
+      "comparisons": 918,
+      "holds": true,
+      "interpretation": "Adding collateral, or cash already on its way, never raises modelled ruin. This is the axiom a cross-sectional ordering actually needs.",
+      "witness": "none",
+      "worst_violation": 0.0
+    },
+    {
+      "axiom": "convexity in the state",
+      "comparisons": 4035,
+      "holds": false,
+      "interpretation": "Whether an equal pooling of two balance sheets is no riskier than the average of their risks. A failure means the measure can charge for a merger that genuinely diversifies.",
+      "witness": "(2, 2, 2, 0) and (4, 2, 2, 0): pooled 0.195258 exceeds the average 0.104478 by 0.090780",
+      "worst_violation": 0.09077956371104606
+    },
+    {
+      "axiom": "quasi-convexity in the state",
+      "comparisons": 4035,
+      "holds": false,
+      "interpretation": "The weaker and more consequential property: whether pooling can be worse than *both* components. A failure here would mean the measure rejects diversification outright.",
+      "witness": "(2, 2, 2, 0) and (4, 0, 0, 0): pooled 0.222519 exceeds the worse component 0.204723",
+      "worst_violation": 0.0177962595468171
+    },
+    {
+      "axiom": "cash invariance",
+      "comparisons": 378,
+      "holds": false,
+      "interpretation": "Cannot hold: the measure is a probability and cannot move one for one with money. The reported figure is the spread in the marginal value of collateral across the grid. A translation axiom would require that spread to be zero; here collateral is worth nothing in wide regions and worth a great deal in a narrow one.",
+      "witness": "marginal value of collateral ranges from 0 to 15.4539 per unit; the maximum is at (2, 0, 1, 2)",
+      "worst_violation": 15.453895254210636
+    },
+    {
+      "axiom": "scale invariance",
+      "comparisons": 1,
+      "holds": true,
+      "interpretation": "Positive homogeneity in money units is meaningless for a probability. The property that matters is that the measure is a pure function of balance-sheet structure and not of the institution's size.",
+      "witness": "scaling every quantity by 2.5 moved ruin from 0.151584394 to 0.151584394",
+      "worst_violation": 0.0
+    },
+    {
+      "axiom": "merger convexity",
+      "comparisons": 18,
+      "holds": false,
+      "interpretation": "Whether a pooled scheme is no riskier than the weighted average of its components' risks. A failure means the measure charges for a merger even when the merger genuinely pools liquidity.",
+      "witness": "gilt_2 + pooled_2 at weight 0.50: components 0.379102 and 0.415556, merged 0.407981",
+      "worst_violation": 0.01065184221584009
+    },
+    {
+      "axiom": "merger quasi-convexity",
+      "comparisons": 18,
+      "holds": false,
+      "interpretation": "The consequential property: whether pooling can be worse than *both* components. A failure would mean the measure rejects diversification outright, which is the defect that disqualified VaR for regulatory use.",
+      "witness": "gilt_10 + pooled_10 at weight 0.50: components 0.000879 and 0.002047, merged 0.002119",
+      "worst_violation": 7.14315036253947e-05
+    }
+  ],
+  "policy": "robust"
+}

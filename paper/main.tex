@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[authoryear,round,semicolon]{natbib}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\captionsetup[table]{position=above}
+\setlength{\emergencystretch}{3em}
+\clubpenalty=9000 \widowpenalty=9000
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+
+\title{Controlled Ruin Under Binding Constraints:\\ What Passive Distance Misses, and When It Matters}
+\author{Tanish Singh\\ \normalsize Iowa State University\\ \normalsize\texttt{tanish48@proton.me}}
+\date{Working paper, December 2026}
+
+\pdfsuppressptexinfo=-1 % keep local file paths out of the PDF
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Two institutions can sit equally far from a margin call, hold the same assets, and face the same shocks, yet one
+survives because it can act in time and the other cannot. I study the smallest probability of ruin an
+institution can reach using only the actions its constraints allow, a finite-horizon stochastic reachability
+problem. Within a finite model the value solves a Bellman recursion, with a robust version under rectangular
+ambiguity, and no statistic built from passive distance and passive loss distributions can recover it. An
+exhaustive search of one solved model shows that the measure is monotone and scale-free but not quasi-convex, so
+it orders balance sheets and is not a coherent risk measure. I then ask whether it is useful, in three settings
+with real market or bank data. For a levered retail account it adds nothing to passive distance, and an option
+overlay built on it loses to simpler rules. For stylized pension schemes driven by gilt yields it adds
+cross-sectional information. Much of that comes from the passive version of the same model. Once that is included, control
+adds nothing when the schemes cannot defend themselves and a small, clear amount when they can. For 4{,}584 U.S.\ banks and 226 failures it does not improve on standard ratios.
+The mechanism is real; as a forecasting tool the measure is not supported.
+\end{abstract}
+
+\section{Introduction}
+
+Risk reports describe a portfolio by how far it is from a boundary and how it might move if nobody acted.
+Institutions do act. They sell, borrow, post collateral, call capital and cut hedges, and they are often limited in
+doing so by settlement lags, eligibility rules, mandates and the depth of the market. The question ``what is the chance
+of failing if we defend ourselves as well as we are allowed to?'' therefore differs from ``how far are we from the
+line?''.
+
+The object that answers it is old. Minimizing the probability that a controlled Markov process enters a bad set is
+stochastic reachability \citep{abate2008probabilistic}, it has been applied to portfolios
+\citep{pola2009stochastic}, and minimizing the probability of ruin by control is standard in insurance mathematics
+\citep{young2004optimal}. Robust dynamic programming under rectangular ambiguity is due to
+\citet{iyengar2005robust} and \citet{nilim2005robust}. That constraints and funding shape losses is the subject of a
+large literature \citep{brunnermeier2009market}. None of that is claimed here.
+
+This paper contributes three things.
+\begin{enumerate}[nosep]
+\item A formulation in which margin, funding, settlement and mandate constraints enter as the \emph{action set} of
+the ruin problem, with a short proof that passive statistics cannot determine the answer (Section~\ref{sec:model}).
+\item An exhaustive check of which axioms the measure satisfies in a solved multi-route model
+(Section~\ref{sec:axioms}).
+\item Three empirical tests with the failures reported in full (Section~\ref{sec:tests}). They locate where the extra
+machinery does not pay, which is most places.
+\end{enumerate}
+
+\section{The model}\label{sec:model}
+
+Time runs over $t=0,\dots,T$. The state space $\mathsf S_t$ is finite. A state collects enforced wealth, positions, cash,
+eligible collateral, outstanding obligations and market conditions. The failure set $F_t\subseteq\mathsf S_t$ contains the
+states where wealth is below a survival level or an obligation cannot be met, and
+$\tau_F=\inf\{t:S_t\in F_t\}$. At a state outside $F_t$ the institution picks an action from a finite nonempty set
+$A_t(s)$. Every constraint is encoded there: a sale larger than the market can absorb, a repo against ineligible collateral, or
+cash that settles too late is simply not available. If nothing is feasible, the only action leads to failure. Given
+the action, the next state has law $P_t(\cdot\mid s,a)$.
+
+\begin{definition}
+The \emph{controlled ruin probability} is $V_t(s)=\inf_\pi\Prob^\pi_{t,s}(\tau_F\le T)$ over all history-dependent
+randomized policies supported on the feasible sets. The \emph{passive ruin probability} uses the fixed policy that never acts.
+\end{definition}
+
+\begin{theorem}[Recursion]\label{thm:bellman}
+$V_T=\mathbf 1_{F_T}$, and for $t<T$, $V_t(s)=1$ on $F_t$ and
+\begin{equation}\label{eq:bellman}
+V_t(s)=\min_{a\in A_t(s)}\sum_{s'}P_t(s'\mid s,a)\,V_{t+1}(s')\qquad(s\notin F_t).
+\end{equation}
+A deterministic Markov policy attains it. The maximal survival probability is $1-V_t$, and $V_t(s)=0$ exactly on the
+viability kernel, the set of states from which some action keeps the process in the next kernel with probability one.
+\end{theorem}
+\begin{proof}
+Backward induction. The claim holds at $T$. If it holds at $t+1$ and $s\notin F_t$, then after action $a$ the smallest
+attainable ruin probability is $Q(a)=\sum_{s'}P_t(s'\mid s,a)V_{t+1}(s')$. A randomized first action gives a convex combination
+of the finitely many $Q(a)$, which is no smaller than the minimum, and the history before $t$ affects neither the kernel nor the feasible
+set. Choosing a minimizer and then the policy from the induction step attains the minimum. Survival is the complement
+of ruin for each policy. The last claim follows from \eqref{eq:bellman}, since $V_t(s)=0$ requires an action that puts
+all its mass on $\{V_{t+1}=0\}$.
+\end{proof}
+
+\begin{theorem}[Robust recursion]\label{thm:robust}
+For each $(t,s,a)$ let $\mathcal P_t(s,a)$ be a nonempty finite set or compact polytope of transition laws, and let nature
+choose from it at each step after seeing the history and the action, with no link between choices at different
+nodes. The value
+$\overline V_t(s)=\inf_\pi\sup_\nu\Prob^{\pi,\nu}_{t,s}(\tau_F\le T)$ satisfies the recursion with
+$\min_a\max_{p\in\mathcal P_t(s,a)}\sum_{s'}p(s')\overline V_{t+1}(s')$ in place of \eqref{eq:bellman}. A deterministic Markov
+defense is optimal, and nature's maximizer can be taken at an extreme point. If the nominal law lies in every
+$\mathcal P_t(s,a)$, then $V_t\le\overline V_t$.
+\end{theorem}
+\begin{proof}
+Assume the claim from $t+1$ on. If the controller plays the minimizing action and then the robust-optimal
+continuation, no choice of nature does better than the right-hand side. Conversely, whatever distribution over actions the
+controller uses, nature sees the realized action, picks a maximizing law for it, and attaches a worst continuation separately
+at each next state, which the absence of links allows. The resulting probability is an average over actions of
+maxima, hence at least the minimum over actions. A linear function on a compact polytope attains its maximum at an
+extreme point. The comparison holds because the nominal law is one of nature's choices.
+\end{proof}
+These are the standard results of \citet{iyengar2005robust} and \citet{nilim2005robust} for a terminal hitting cost,
+stated here so the assumptions are visible. The two recursions are only as good as $A_t$ and $P_t$: an action set that allows trades
+the institution could not make drives the value down for no good reason.
+
+\begin{proposition}[Comparisons]\label{prop:mono}
+With everything else fixed, enlarging the feasible sets cannot raise $V$, and enlarging the failure sets or extending the
+horizon cannot lower it.
+\end{proposition}
+\begin{proof}
+A larger feasible set only adds policies. A larger failure set or a longer horizon only enlarges the ruin event of each
+policy.
+\end{proof}
+
+\begin{proposition}[Passive statistics do not determine controlled ruin]\label{prop:insuff}
+There are two institutions with the same distance to the boundary, the same positions, and the same law for wealth
+when nobody acts, for which $V_0=0$ and $V_0=1$.
+\end{proposition}
+\begin{proof}
+Let $T=1$ and let failure mean wealth at or below zero. Both hold a two-dollar position financed by one dollar of
+debt, so wealth is 1, and both face a certain return of $-75\%$. Untouched, wealth ends at $-0.5$ in both. The first
+may sell before the shock at a cost of $0.1$ and ends at $0.9$. The second is barred from trading. Every
+statistic of the untouched wealth path, including value at risk, expected shortfall and drawdown, is the same.
+\end{proof}
+
+The example is deliberately extreme. It shows that the information is missing, not how often it matters. That is an empirical
+question, and Section~\ref{sec:tests} takes it up.
+
+\paragraph{A synthetic check.} In a small world where early action is costly but preserves later options, the optimal
+defense has ruin probability 0.138, a rule that acts only on the next step has 0.273, and doing nothing has
+0.513. The solver was compared with the best of all 36 deterministic policies found by enumeration and agrees.
+
+\section{What kind of measure it is}\label{sec:axioms}
+
+The controlled ruin probability is not a coherent risk measure \citep{artzner1999coherent}. It is bounded, so adding cash cannot shift it
+one for one. The more useful question is what does hold. I solved a pension model with several liquidity routes on a
+grid and checked every pair of states, with all mixtures placed exactly on grid points.
+
+\begin{table}[t]\centering\small
+\caption{Axioms checked on a solved multi-route model (robust values).}\label{tab:axioms}
+\begin{tabular}{lccr}\toprule
+Property & Holds & Largest violation & Comparisons\\\midrule
+More resources never raise ruin & yes & 0 & 918\\
+Scale invariance & yes & 0 & 1\\
+Convexity in the state & no & 0.0908 & 4{,}035\\
+Quasi-convexity in the state & no & 0.0178 & 4{,}035\\
+Convexity under merger & no & 0.0107 & 18\\
+Quasi-convexity under merger & no & 0.00007 & 18\\\bottomrule
+\end{tabular}
+\end{table}
+
+Quasi-convexity is the property whose failure matters: the midpoint of two balance sheets can be riskier than either.
+In the worst case found, ruin is 0.223 at the midpoint and at most 0.205 at the ends. One of the two has enough
+collateral to absorb the call. The other has cash arriving in time. Halfway between them is a balance sheet with neither. Merging
+whole institutions, which also adds up their routes, almost never produces this. So the measure is an ordering of balance
+sheets that respects resources and ignores size. It should not be used to set capital by averaging.
+
+\section{Three tests}\label{sec:tests}
+
+Each test was given its pass condition before the results were computed, in documents kept with the code. None of them
+was registered with an outside party.
+
+\subsection{A levered retail account}
+
+The first setting is a representative account with three times leverage and a maintenance margin that rises with
+volatility, on 1{,}043 weekly dates from January 2005 to December 2024. The defense is capacity-limited selling. The controlled and passive ruin
+probabilities, and three measures of the gap between model and option-implied risk, were tested as predictors of three outcomes over
+the next 21 days, given volatility, its term slope, skew, realized volatility and the passive distance to the
+margin boundary.
+
+None of the 15 tests passed. The incremental $R^2$ never exceeded 0.018, and out of sample the additional variable made forecasts
+worse in every case. An option overlay that buys protection when the model sees more risk than the market
+earned a Sharpe ratio of 0.34 after costs, against 0.46 for a static hedge, 0.49 for a rule based on passive
+distance, and 0.58 for holding the index. Forced liquidations happened in 2.3\% of weeks, while the
+model predicted 5.0\% under the best defense and 6.9\% passively. Its Brier score is worse than always forecasting the base rate.
+
+There is a simple reason. With one constraint and one way to respond, the cushion is close to a sufficient statistic, and
+the dynamic program has nothing to add.
+
+\subsection{Pension schemes with several routes}
+
+The second setting was chosen to give the idea its best chance. Ten stylized UK pension schemes hedge liabilities with leveraged gilts and are driven by actual
+gilt yields on the same 1{,}043 dates. They have five collateral buffers and two mixes of assets. The mixes hold the same total liquid
+assets, but in one the assets settle a step later. As Proposition~\ref{prop:insuff} suggests, passive ruin is identical for the two mixes
+(0.140 on average) and robust controlled ruin is not (0.076 and 0.099).
+
+Table~\ref{tab:ldi} reports the within-date test. All variables are demeaned by date, so only the ranking of schemes on a given day matters, and
+the baseline already includes a headroom measure that counts fast-settling assets only.
+
+\begin{table}[t]\centering\small
+\caption{Pension schemes: incremental $R^2$ within date, over a baseline of headroom measures. $n=10{,}430$. The first
+outcome assumes no defense. The second applies a fixed operating waterfall. The last three rows add one model to a baseline that
+already holds the other; $t$ statistics in parentheses allow for correlation within dates and over 8 weeks.}\label{tab:ldi}
+\begin{tabular}{lcc}\toprule
+& Breach, no defense & Breach, fixed waterfall\\\midrule
+Baseline $R^2$ & 0.1111 & 0.0433\\\midrule
+Controlled ruin, robust & 0.0338 & 0.0100\\
+Controlled ruin, nominal & 0.0343 & 0.0121\\
+Passive ruin & 0.0383 & 0.0069\\
+Settlement-lag component alone & 0.0044 & 0.0054\\\midrule
+Controlled, nominal, given passive & 0.0003 ($0.7$) & 0.0069 ($3.5$)\\
+Controlled, robust, given passive & 0.0000 ($-0.3$) & 0.0046 ($3.5$)\\
+Passive, given controlled, nominal & 0.0043 ($2.9$) & 0.0017 ($-2.3$)\\\bottomrule
+\end{tabular}
+\end{table}
+
+All the tests against the baseline pass, but the row for passive ruin changes what they mean. A model that never acts adds more
+than the controlled one for the first outcome and more than half as much for the second. Most of the improvement therefore
+comes from putting the buffer and current volatility through a nonlinear model.
+
+The last three rows isolate control. They were added after the other results were known. When schemes cannot defend themselves, the controlled value adds nothing to the
+passive one, as it should. When they can, it adds 0.007 to $R^2$, and the passive value then enters with a negative sign.
+So the controlled value carries information about control, in the one place where control matters, and the amount is small. The
+schemes were built to differ in settlement speed, and the second outcome is itself produced by a simulated waterfall, so this is a
+check that the model measures what it claims to. It is not evidence about real schemes.
+
+As a timing signal the value fails here too. For a fixed scheme, 1 of 120 tests passes and the median out-of-sample gain is
+negative. A policy that de-risks when controlled ruin is high prevents 107 of 137 breaches, against 93 for the best passive rule, but
+raises many more false alarms. It is better only if a forced unwind costs more than about 69 times an unnecessary de-risking.
+
+\subsection{U.S.\ banks}
+
+The third setting is out of my hands: every FDIC-insured bank with more than \$300 million in assets, 2005 to 2024, which is
+180{,}697 bank-quarters, 4{,}584 banks and 226 failures. A run-survival model with no fitted parameters takes cash, securities by
+accounting class, capital and uninsured deposits from the quarterly reports. Securities held to maturity count as slow,
+because selling them forces the loss through capital.
+
+The mechanism is easy to see on one balance sheet. Silicon Valley Bank at the end of 2022 has robust ruin 0.90. A twin that is identical
+except that all its securities are available for sale has 0.10. Passive ruin is the same for both.
+
+It does not carry over to the panel (Table~\ref{tab:bank}). In the 2006--2013 wave, which has nearly all the failures, the score is close to
+chance, and capital and non-performing loans rank banks far better. Those were credit losses, and this is
+a liquidity model. In 2019--2024 the area under the curve is 0.92, but on four failures, and the uninsured deposit
+share alone reaches 0.98. In a within-quarter regression on 177{,}469 observations that includes the standard ratios, the score adds $2\times10^{-6}$
+to $R^2$ ($p=0.64$).
+
+\begin{table}[t]\centering\small
+\caption{Banks: area under the ROC curve for failure within four quarters, ranking within quarter. Signs were fixed in
+advance, so values below 0.5 are possible. $^{*}$A bank can enter two periods, so the counts do not add.}\label{tab:bank}
+\begin{tabular}{lcccc}\toprule
+& All & 2006--2013 & 2014--2018 & 2019--2024\\\midrule
+Failed banks$^{*}$ & 226 & 217 & 7 & 4\\\midrule
+Controlled ruin, robust & 0.550 & 0.523 & 0.592 & 0.920\\
+Passive ruin & 0.350 & 0.330 & 0.290 & 0.845\\
+Leverage ratio & 0.902 & 0.903 & 0.990 & 0.903\\
+Non-performing loans & 0.908 & 0.919 & 0.986 & 0.420\\
+Uninsured deposit share & 0.350 & 0.341 & 0.203 & 0.980\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+The three tests agree more than they differ. Where one constraint binds, passive distance is nearly sufficient. Where several bind,
+settlement timing changes controlled ruin in a way no total-liquidity number can show, but the size of that effect in forecasting
+terms is small, and simple ratios already carry most of it. The probabilities are too high in both settings where they were compared with
+frequencies, by a factor of two to ten, so they should not be read as probabilities.
+
+What is left is a planning tool. For a named institution with known constraints, the recursion says which route the survival probability
+depends on and what losing it would cost. The bank twins and the two pension mixes are examples. That use depends on the
+constraint data being right, not on the measure forecasting anything.
+
+\paragraph{Limits.} The models are small and discretized, and I give no bound on the discretization error. The market kernels are fitted to trailing windows.
+The retail account and the pension schemes are constructed, so only the prices are real. The bank model uses four balance-sheet lines and one
+run process for every bank. Market-wide feedback, where many institutions use the same route at once, is implemented in the
+code but not tested here.
+
+\section*{Code and data}
+Code, tests, saved results and the scripts that rebuild each table are at
+\url{https://github.com/tanish88f/reachability-risk}. Market series and bank reports are downloaded from their publishers and are not redistributed.
+
+\section*{Use of AI tools}
+The author used AI tools under their direction in conducting the research and preparing this manuscript. The author takes
+responsibility for the work and its conclusions.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

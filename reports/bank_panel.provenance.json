@@ -1,0 +1,37 @@
+{
+  "bank_count": 4584,
+  "data_manifest_hash": "f4147320e94927d4e709191c62edc76d6b0deb1d25cef079b201a17b7d48450c",
+  "distinct_failures": 226,
+  "distinct_states_solved": 169721,
+  "failure_rows": 859,
+  "fitted_parameters": 0,
+  "model_spec": {
+    "buffer_high": 0.6,
+    "buffer_points": 13,
+    "calm_outflow": 0.015,
+    "calm_to_run": 0.1,
+    "decision_steps": 4,
+    "fast_cost": 0.02,
+    "fast_high": 1.0,
+    "fast_points": 5,
+    "outflow_nodes": [
+      0.25,
+      0.6,
+      1.0,
+      1.5,
+      2.2
+    ],
+    "pipeline_points": 4,
+    "pledge_haircut": 0.05,
+    "run_outflow": 0.1,
+    "run_to_calm": 0.3,
+    "slow_cost": 0.15,
+    "slow_high": 1.0,
+    "slow_points": 4,
+    "tranche": 0.25
+  },
+  "panel_digest": "17095bdeda8b60412b2249c6a50078426f108283e653a9b2d3bd91ead9db8857",
+  "panel_schema_version": "bank-panel/1.0.0",
+  "quarter_count": 80,
+  "row_count": 180697
+}

@@ -1,0 +1,109 @@
+{
+  "all_implemented_regressions_pass": true,
+  "artifact_schema_version": "constructed-worlds/1.0.0",
+  "configuration_sha256": "d355f2f905e3838fb6f98d06315eec7933b8dba714ebd6891191ad4a77e80cfd",
+  "counterexample": {
+    "mechanism_pass": true,
+    "same_initial_boundary_distance": true,
+    "same_shadow_ruin_probability": 1.0,
+    "with_liquidation_route": 0.0,
+    "without_liquidation_route": 1.0
+  },
+  "decorative_control": {
+    "abstention_pass": true,
+    "expected_probability": 0.18999999999999995,
+    "optimal_failure_probability": 0.19,
+    "passive_failure_probability": 0.19
+  },
+  "frictionless_shadow_reduction": {
+    "accounting_reduction_pass": true,
+    "failure_probability": 0.0,
+    "maximum_absolute_shadow_enforced_gap": 0.0,
+    "n_paths": 20000,
+    "scope_warning": "This proves the no-intervention accounting reduction only; it is not a complete-market theorem for arbitrary controls.",
+    "shadow_failure_probability": 0.0
+  },
+  "implementation_sha256": "36f483cba07a811a443e8ecf75197464a9d9112ac3efc884f78eaa7d29cf5956",
+  "margin_liquidity_feedback": {
+    "feedback_cure_feasible": true,
+    "feedback_depth": 39.24492780584842,
+    "feedback_ledger_gap": 8.276671792373236e-09,
+    "feedback_liquidation_fraction": 0.7594384024268948,
+    "feedback_margin_rate": 2.7377199834246397,
+    "feedback_mechanism_pass": true,
+    "fixed_point_converged": true,
+    "fixed_point_residual": 0.0,
+    "locally_stable": true,
+    "main_equilibria_found": 1,
+    "main_selection_convention": "maximum_liquidation",
+    "multiplicity_probe_basin_assignments": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "multiplicity_probe_equilibria": [
+      0.0,
+      0.4245034500490874
+    ],
+    "multiplicity_warning": "multiple attracting fixed points were found; the reported selection is convention-dependent and must be stressed",
+    "no_feedback_cure_feasible": true,
+    "no_feedback_liquidation_fraction": 0.4242953232023865
+  },
+  "monte_carlo": {
+    "active_failure_probability": 0.0,
+    "active_interval": [
+      0.0,
+      0.0001920360561046254
+    ],
+    "common_random_numbers_pass": true,
+    "defense_mechanism_pass": true,
+    "n_paths": 20000,
+    "paired_absolute_risk_reduction": 0.497,
+    "passive_failure_probability": 0.497,
+    "passive_interval": [
+      0.49007184707366624,
+      0.5039293051426704
+    ],
+    "shadow_failure_probability_both_policies": 0.497
+  },
+  "n_paths": 20000,
+  "robust_model_error": {
+    "model_error_pass": true,
+    "nominal_action": "prefund",
+    "nominal_model_value": 0.05,
+    "nominal_policy_under_adverse_model": 0.5,
+    "robust_action": "delever",
+    "robust_policy_under_adverse_model": 0.12,
+    "robust_worst_case_value": 0.12
+  },
+  "route_topology": {
+    "constrained_route_delivered": 3.0,
+    "constrained_route_unmet": 4.0,
+    "open_route_cost": 0.07,
+    "open_route_delivered": 7.0,
+    "route_feasibility_pass": true,
+    "same_inventory": true
+  },
+  "runtime": {
+    "byteorder": "little",
+    "numpy": "2.2.6",
+    "platform": "macOS-15.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.7",
+    "python_implementation": "CPython"
+  },
+  "seed": 2026,
+  "status": "synthetic_evidence_only",
+  "strategic_control": {
+    "absolute_reduction_vs_myopic": 0.13490000000000002,
+    "absolute_reduction_vs_passive": 0.37490000000000007,
+    "exhaustive_max_error": 0.0,
+    "exhaustive_policies_checked": 36,
+    "mechanism_pass": true,
+    "myopic_failure_probability": 0.2725,
+    "myopic_first_action": "hold",
+    "optimal_failure_probability": 0.1376,
+    "optimal_first_action": "prefund",
+    "passive_failure_probability": 0.5125000000000001
+  }
+}

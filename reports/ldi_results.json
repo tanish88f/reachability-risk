@@ -1,0 +1,278 @@
+{
+  "best_passive_signal": "danger_headroom_over_vol",
+  "break_even_breach_cost": {
+    "attrib_settlement_lag": Infinity,
+    "ldi_nominal_ruin": 68.85714285714286,
+    "ldi_passive_ruin": 98.22222222222223,
+    "ldi_robust_ruin": 83.08333333333333
+  },
+  "calibration": [
+    {
+      "base_rate": 0.013135187,
+      "brier": 0.0426050268,
+      "brier_skill": -2.2867518785,
+      "forecast": "ldi_passive_ruin",
+      "mean_forecast": 0.1266004994,
+      "n": 10430,
+      "reliability": 0.0295737305,
+      "resolution": 0.000546594
+    },
+    {
+      "base_rate": 0.013135187,
+      "brier": 0.0205575741,
+      "brier_skill": -0.585907822,
+      "forecast": "ldi_nominal_ruin",
+      "mean_forecast": 0.0563474482,
+      "n": 10430,
+      "reliability": 0.0078501933,
+      "resolution": 0.0006689188
+    },
+    {
+      "base_rate": 0.013135187,
+      "brier": 0.0303787357,
+      "brier_skill": -1.3435583568,
+      "forecast": "ldi_robust_ruin",
+      "mean_forecast": 0.0879487904,
+      "n": 10430,
+      "reliability": 0.0176154057,
+      "resolution": 0.0006843361
+    }
+  ],
+  "cost_ratio_sensitivity": {
+    "always_derisk": {
+      "cost_ratio_10": 1.0,
+      "cost_ratio_100": 1.0,
+      "cost_ratio_200": 1.0,
+      "cost_ratio_25": 1.0,
+      "cost_ratio_50": 1.0
+    },
+    "attrib_settlement_lag": {
+      "cost_ratio_10": 0.194822627,
+      "cost_ratio_100": 0.9973154362,
+      "cost_ratio_200": 1.8889741131,
+      "cost_ratio_25": 0.3285714286,
+      "cost_ratio_50": 0.5514860978
+    },
+    "danger_fast_headroom_over_vol": {
+      "cost_ratio_10": 0.1907957814,
+      "cost_ratio_100": 0.5704697987,
+      "cost_ratio_200": 0.9923298178,
+      "cost_ratio_25": 0.2540747843,
+      "cost_ratio_50": 0.3595397891
+    },
+    "danger_fast_liquidity_headroom_bp": {
+      "cost_ratio_10": 0.1313518696,
+      "cost_ratio_100": 1.3135186961,
+      "cost_ratio_200": 2.6270373921,
+      "cost_ratio_25": 0.328379674,
+      "cost_ratio_50": 0.656759348
+    },
+    "danger_headroom_over_vol": {
+      "cost_ratio_10": 0.1907957814,
+      "cost_ratio_100": 0.5704697987,
+      "cost_ratio_200": 0.9923298178,
+      "cost_ratio_25": 0.2540747843,
+      "cost_ratio_50": 0.3595397891
+    },
+    "danger_yield_headroom_bp": {
+      "cost_ratio_10": 0.1313518696,
+      "cost_ratio_100": 1.3135186961,
+      "cost_ratio_200": 2.6270373921,
+      "cost_ratio_25": 0.328379674,
+      "cost_ratio_50": 0.656759348
+    },
+    "ldi_nominal_ruin": {
+      "cost_ratio_10": 0.2697986577,
+      "cost_ratio_100": 0.5286673058,
+      "cost_ratio_200": 0.8162991371,
+      "cost_ratio_25": 0.3129434324,
+      "cost_ratio_50": 0.3848513902
+    },
+    "ldi_passive_ruin": {
+      "cost_ratio_10": 0.2669223394,
+      "cost_ratio_100": 0.5689357622,
+      "cost_ratio_200": 0.904506232,
+      "cost_ratio_25": 0.3172579099,
+      "cost_ratio_50": 0.4011505273
+    },
+    "ldi_robust_ruin": {
+      "cost_ratio_10": 0.2748801534,
+      "cost_ratio_100": 0.5510067114,
+      "cost_ratio_200": 0.8578139981,
+      "cost_ratio_25": 0.3209012464,
+      "cost_ratio_50": 0.3976030681
+    },
+    "never_derisk": {
+      "cost_ratio_10": 0.1313518696,
+      "cost_ratio_100": 1.3135186961,
+      "cost_ratio_200": 2.6270373921,
+      "cost_ratio_25": 0.328379674,
+      "cost_ratio_50": 0.656759348
+    }
+  },
+  "counterexample": {
+    "gilt_rich": {
+      "attrib_settlement_lag": 2.079007042e-21,
+      "forward_waterfall_breach": 0.0105465005,
+      "forward_waterfall_worst_buffer": 0.0485972963,
+      "ldi_nominal_ruin": 0.0414845875,
+      "ldi_passive_ruin": 0.1402190457,
+      "ldi_robust_ruin": 0.0760738985,
+      "total_liquidity_headroom_bp": 59.0254074784,
+      "yield_headroom_bp": 25.0
+    },
+    "pooled_rich": {
+      "attrib_settlement_lag": 0.015870943,
+      "forward_waterfall_breach": 0.0172579099,
+      "forward_waterfall_worst_buffer": 0.044642536,
+      "ldi_nominal_ruin": 0.0509142783,
+      "ldi_passive_ruin": 0.1402190457,
+      "ldi_robust_ruin": 0.099174978,
+      "total_liquidity_headroom_bp": 61.1999041227,
+      "yield_headroom_bp": 25.0
+    }
+  },
+  "decision_loss": {
+    "always_derisk": {
+      "breaches_prevented": 137,
+      "breaches_suffered": 0,
+      "loss_per_period": 1.0,
+      "n_decisions": 10430,
+      "total_loss": 10430.0,
+      "trigger_rate": 1.0,
+      "unnecessary_derisks": 10293
+    },
+    "attrib_settlement_lag": {
+      "breaches_prevented": 44,
+      "breaches_suffered": 93,
+      "loss_per_period": 0.3285714286,
+      "n_decisions": 10430,
+      "total_loss": 3427.0,
+      "trigger_rate": 0.1056567593,
+      "unnecessary_derisks": 1058
+    },
+    "danger_fast_headroom_over_vol": {
+      "breaches_prevented": 93,
+      "breaches_suffered": 44,
+      "loss_per_period": 0.2540747843,
+      "n_decisions": 10430,
+      "total_loss": 2650.0,
+      "trigger_rate": 0.1486097795,
+      "unnecessary_derisks": 1457
+    },
+    "danger_fast_liquidity_headroom_bp": {
+      "breaches_prevented": 0,
+      "breaches_suffered": 137,
+      "loss_per_period": 0.328379674,
+      "n_decisions": 10430,
+      "total_loss": 3425.0,
+      "trigger_rate": 0.0,
+      "unnecessary_derisks": 0
+    },
+    "danger_headroom_over_vol": {
+      "breaches_prevented": 93,
+      "breaches_suffered": 44,
+      "loss_per_period": 0.2540747843,
+      "n_decisions": 10430,
+      "total_loss": 2650.0,
+      "trigger_rate": 0.1486097795,
+      "unnecessary_derisks": 1457
+    },
+    "danger_yield_headroom_bp": {
+      "breaches_prevented": 0,
+      "breaches_suffered": 137,
+      "loss_per_period": 0.328379674,
+      "n_decisions": 10430,
+      "total_loss": 3425.0,
+      "trigger_rate": 0.0,
+      "unnecessary_derisks": 0
+    },
+    "ldi_nominal_ruin": {
+      "breaches_prevented": 107,
+      "breaches_suffered": 30,
+      "loss_per_period": 0.3129434324,
+      "n_decisions": 10430,
+      "total_loss": 3264.0,
+      "trigger_rate": 0.2410354746,
+      "unnecessary_derisks": 2407
+    },
+    "ldi_passive_ruin": {
+      "breaches_prevented": 102,
+      "breaches_suffered": 35,
+      "loss_per_period": 0.3172579099,
+      "n_decisions": 10430,
+      "total_loss": 3309.0,
+      "trigger_rate": 0.2333652924,
+      "unnecessary_derisks": 2332
+    },
+    "ldi_robust_ruin": {
+      "breaches_prevented": 105,
+      "breaches_suffered": 32,
+      "loss_per_period": 0.3209012464,
+      "n_decisions": 10430,
+      "total_loss": 3347.0,
+      "trigger_rate": 0.2441994247,
+      "unnecessary_derisks": 2442
+    },
+    "never_derisk": {
+      "breaches_prevented": 0,
+      "breaches_suffered": 137,
+      "loss_per_period": 0.328379674,
+      "n_decisions": 10430,
+      "total_loss": 3425.0,
+      "trigger_rate": 0.0,
+      "unnecessary_derisks": 0
+    }
+  },
+  "notes": [
+    "within-date gates passed: 12/12",
+    "per-scheme time-series gates passed: 1/120"
+  ],
+  "provenance": {
+    "config_hash": "20da53014a5518992db6c49ce805d180d941caf34c39604f35dc1444c5db6ab2",
+    "configurations_tried": 8,
+    "data_manifest_hash": "fd6abb6d02807ae3a2298503ec2b0ec53564a6727a6ead3f03283a6d5fa6268e",
+    "panel_dates": 1043,
+    "panel_digest": "3ed871f6f14535e3aaf0eca5416dbf41188f449fce8e98a329f0a39b32b9ce82",
+    "panel_rows": 10430,
+    "retail_benchmark_incremental_r2": 0.0182
+  },
+  "time_series_passed": false,
+  "verdict": {
+    "best_passive_loss": 0.25407478427612656,
+    "best_reachability_loss": 0.3129434324065197,
+    "best_within_date_delta_r2": 0.034260903655144115,
+    "best_within_date_partial_r2": 0.038544700402595826,
+    "conditions": [
+      {
+        "detail": "best incremental within-date R-squared 0.03426 (partial R-squared 0.0385)",
+        "met": true,
+        "name": "within-date: reachability adds information beyond route-aware passive headroom"
+      },
+      {
+        "detail": "0.3129 versus 0.2541 per decision",
+        "met": false,
+        "name": "decision loss: a reachability-driven policy beats the best passive-driven policy"
+      },
+      {
+        "detail": "0.3129 versus 0.3284 per decision",
+        "met": true,
+        "name": "decision loss: acting on the signal beats never acting"
+      },
+      {
+        "detail": "per-scheme time-series gates passed: 1/120",
+        "met": false,
+        "name": "per-scheme out-of-sample power survives in a majority of gates"
+      },
+      {
+        "detail": "0.0343 versus 0.0182 in the retail study",
+        "met": true,
+        "name": "margin exceeds the single-route retail benchmark"
+      }
+    ],
+    "conditions_met": 3,
+    "headline": "PARTIAL: the reachability value adds something in the multi-route domain, but not enough to close K7.",
+    "never_derisk_loss": 0.3283796740172579
+  },
+  "within_date_passed": true
+}

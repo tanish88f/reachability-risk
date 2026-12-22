@@ -1,0 +1,30 @@
+{
+  "config": {
+    "ambiguity_budget": 0.05,
+    "buffer_grid_high": 0.18,
+    "buffer_grid_points": 15,
+    "decision_steps": 5,
+    "end_date": "2024-12-31",
+    "estimation_window": 756,
+    "horizon_trading_days": 10,
+    "min_history": 504,
+    "n_regimes": 2,
+    "pipeline_grid_points": 3,
+    "shock_nodes": 7,
+    "start_date": "2005-01-01"
+  },
+  "config_hash": "20da53014a5518992db6c49ce805d180d941caf34c39604f35dc1444c5db6ab2",
+  "data_manifest": {
+    "bank_rate": "8e54c54dc8288ead50994b78d51a1fda54edafde683b3c5e5d775dba9455d7b3",
+    "ftse": "baed490849ef1e48f58cd44f4d1f80b853368d2b1adcfc23d1d022201c22a8bf",
+    "gilt_10y": "64615e5c16bd63f5f92ab31eb246b6870e904c84703be8b8aa6c1db9030bfe6f",
+    "gilt_20y": "87f3fa8baf7268190d27909634ad9d1a136bde79193b8f6f7e3134a9dcae12ba",
+    "gilt_5y": "79668489abcffd4ab0f2c676d552e30c20dc5c964fa489f235ba9685dea41015",
+    "sonia": "bb0eb00688a818c8d09d66411257ffe5d66b98d4d954a015ec9e2bc0c692019d"
+  },
+  "data_manifest_hash": "fd6abb6d02807ae3a2298503ec2b0ec53564a6727a6ead3f03283a6d5fa6268e",
+  "date_count": 1043,
+  "panel_digest": "3ed871f6f14535e3aaf0eca5416dbf41188f449fce8e98a329f0a39b32b9ce82",
+  "panel_schema_version": "ldi-panel/1.0.0",
+  "row_count": 10430
+}
