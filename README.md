@@ -102,7 +102,11 @@ tests/                    solver checks against brute force, accounting checks, 
 docs/                     theory, protocols, results and the record of failed tests
 ```
 
-To cite this work, see [CITATION.cff](CITATION.cff).
+To cite the paper: Singh, T. (2026). *Controlled Ruin Under Binding Constraints: What Passive Distance Misses, and When It Matters*. Preprint.
+[doi.org/10.6084/m9.figshare.35469004](https://doi.org/10.6084/m9.figshare.35469004)
+
+To cite this release of the code: [doi.org/10.6084/m9.figshare.35469007](https://doi.org/10.6084/m9.figshare.35469007). See also
+[CITATION.cff](CITATION.cff).
 
 ---
 
