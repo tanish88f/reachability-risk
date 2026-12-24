@@ -142,7 +142,7 @@ def mechanism(ax):
 
 
 def state_map():
-    """Ruin at every state of the solved model, with and without defence."""
+    """Ruin at every state of the solved model, with and without defense."""
     import run_axiom_probe as probe
 
     config, model = probe.LDIConfig(), probe.reference_model()
@@ -165,7 +165,7 @@ def state_map():
     b = fig.add_axes([.37, .165, .265, .735])
     c = fig.add_axes([.67, .165, .265, .735])
     edges = np.arange(n + 1) - .5
-    for ax, data, cmap, top, letter, title in ((b, values["robust"], SEQ_RUST, 75, "b", "Ruin with the best defence (%)"),
+    for ax, data, cmap, top, letter, title in ((b, values["robust"], SEQ_RUST, 75, "b", "Ruin with the best defense (%)"),
                                                (c, gain, SEQ_BLUE, float(np.ceil(gain.max())), "c", "Ruin removed by acting, no adversary (points)")):
         ax.pcolormesh(edges, np.arange(len(queues) + 1) - .5, data, cmap=cmap, vmin=0, vmax=top, edgecolors="white", linewidth=.6)
         for r in range(len(queues)):

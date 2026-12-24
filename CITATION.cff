@@ -18,7 +18,7 @@ keywords:
   - bank failures
 abstract: >-
   Code, saved results and paper on the smallest ruin probability an institution can reach under its
-  constraints, with three empirical tests, two of which it fails.
+  constraints, with three empirical tests. It is not supported as a forecasting tool.
 # reserved, not active yet: doi: "10.6084/m9.figshare.35469007"
 preferred-citation:
   type: article

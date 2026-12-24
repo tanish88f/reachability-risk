@@ -12,18 +12,18 @@
 \maketitle
 
 \begin{abstract}
-Two institutions can sit equally far from a margin call, hold the same assets, and face the same shocks, yet one
-survives because it can act in time and the other cannot. I study the smallest probability of ruin an
-institution can reach using only the actions its constraints allow, a finite-horizon stochastic reachability
-problem. Within a finite model the value solves a Bellman recursion, with a robust version under rectangular
-ambiguity, and no statistic built from passive distance and passive loss distributions can recover it. An
-exhaustive search of one solved model shows that the measure is monotone and scale-free but not quasi-convex, so
-it orders balance sheets and is not a coherent risk measure. I then ask whether it is useful, in three settings
-with real market or bank data. For a levered retail account it adds nothing to passive distance, and an option
-overlay built on it loses to simpler rules. For stylized pension schemes driven by gilt yields it adds
-cross-sectional information. Much of that comes from the passive version of the same model. Once that is included, control
-adds nothing when the schemes cannot defend themselves and a small, clear amount when they can. For 4{,}584 U.S.\ banks and 226 failures it does not improve on standard ratios.
-The mechanism is real. As a forecasting tool the measure is not supported.
+Two institutions can sit equally far from a margin call, hold the same assets and face the same shocks, yet one
+survives because it can act in time. Does the smallest probability of ruin that the allowed actions can reach tell
+us more than the distance to the boundary? In the model it can: the law of wealth without action places no
+restriction on it beyond an upper bound. I compute it by the standard Bellman recursion, robust under rectangular
+ambiguity, and test it on market and bank data. For a levered retail account it passes none of 15 predictive
+tests, and an option overlay built on it loses to simpler rules. For ten stylized pension schemes on gilt yields it
+helps to rank schemes on a given day, but a model that never acts does much of the same work. In a check added
+afterwards, control adds nothing when the schemes cannot defend themselves and a small amount when they follow a
+simulated waterfall. The pension test meets three of its five pass conditions. For 4{,}584 U.S.\ banks and 226
+failures the measure adds nothing detectable to standard ratios. The measure orders balance sheets in the solved
+model but is not quasi-convex, so it is no coherent risk measure. The mechanism is real within the model. As a
+forecasting tool the measure is not supported.
 \end{abstract}
 \begin{keywords}
 margin calls; controlled ruin; stochastic reachability; robust dynamic programming; pension funds; bank failure; negative results
@@ -45,20 +45,31 @@ stochastic reachability \citep{abate2008probabilistic}, it has been applied to p
 \citet{iyengar2005robust} and \citet{nilim2005robust}. That constraints and funding shape losses is the subject of a
 large literature \citep{brunnermeier2009market}. None of that is claimed here.
 
+\paragraph{The answer in brief.}
+Picture two traders, each with two dollars of an asset and one dollar of debt, facing a fall of 75\%. One may sell
+in time and keeps 0.90. The other may not and loses everything. Their untouched wealth paths are the same, so no
+statistic of those paths separates them. The number that does is the smallest ruin probability over the allowed
+actions. Whether that difference helps to forecast anything is a separate, empirical question, and in the three
+tests below it mostly does not.
+
 \paragraph{What is proved.}
-Margin, funding, settlement and mandate constraints enter as the \emph{action set} of the ruin problem. The smallest ruin probability then solves a
-standard recursion (Theorem~\ref{thm:bellman}), also when the model is uncertain (Theorem~\ref{thm:robust}). Passive statistics cannot determine the
-answer (Proposition~\ref{prop:insuff}). An exhaustive check of one solved model shows which axioms the measure satisfies (Section~\ref{sec:axioms}).
+Margin, funding, settlement and mandate constraints enter as the \emph{action set} of the ruin problem. The smallest
+ruin probability then solves a standard recursion (Theorem~\ref{thm:bellman}), also when the model is uncertain
+(Theorem~\ref{thm:robust}). The law of undefended wealth leaves it free to take any value up to the undefended ruin
+probability (Proposition~\ref{prop:insuff}). A search of one solved model shows which axioms it satisfies
+(Section~\ref{sec:axioms}).
 
 \paragraph{What the data show.}
-Fig.~\ref{fig:summary} gives the main results. Institutions with the same distance and the same passive ruin can have very different controlled ruin. In three empirical tests
-(Section~\ref{sec:tests}) that difference is worth little. It adds nothing for a retail account and nothing for U.S.\ banks. For stylized pension schemes control adds a small, clear amount, and only for
-the outcome in which the schemes can act. All failures are reported.
+Fig.~\ref{fig:summary} gives the main results. Institutions with the same distance and the same passive ruin can
+have very different controlled ruin. In the empirical tests (Section~\ref{sec:tests}) that difference is worth
+little. It passes no test for a retail account and adds nothing detectable for U.S.\ banks. For stylized pension
+schemes, a check run after the other results finds a small contribution of control, only for the outcome in which
+the schemes act.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/summary.pdf}
-\caption{The main results. (a) Model probability of ruin with no action and with the best allowed defense under an adverse model, for Silicon Valley Bank at the end of 2022, the same bank with all securities
-available for sale, and two pension schemes that differ only in how fast their assets settle (averages over all dates). (b) Within-date $R^2$ added by the passive model to standard headroom measures, and by control
+\caption{The main results. (a) Model probability of ruin with no action (nominal model) and with the best allowed defense under an adverse model, for Silicon Valley Bank at the end of 2022, given that a run has started, the same bank with all securities
+available for sale, and two pension schemes with 5\% collateral that differ in how fast their assets settle (averages over all dates). (b) Within-date $R^2$ added by the passive model to standard headroom measures, and by control
 to the passive model. (c) How well four measures rank failing banks. A value of 0.5 is chance.}
 \label{fig:summary}
 \end{figure*}
@@ -118,26 +129,30 @@ the institution could not make drives the value down for no good reason.
 
 \begin{proposition}[Comparisons]\label{prop:mono}
 With everything else fixed, enlarging the feasible sets cannot raise $V$, and enlarging the failure sets or extending the
-horizon cannot lower it.
+horizon cannot lower it. If doing nothing is feasible at every state, $V$ is at most the passive ruin probability.
 \end{proposition}
 \begin{proof}
-A larger feasible set only adds policies. A larger failure set or a longer horizon only enlarges the ruin event of each
+A larger feasible set only adds policies, and the never-acting policy is then one of them. A larger failure set or a longer horizon only enlarges the ruin event of each
 policy.
 \end{proof}
 
 \begin{proposition}[Passive statistics do not determine controlled ruin]\label{prop:insuff}
-There are two institutions with the same distance to the boundary, the same positions, and the same law for wealth
-when nobody acts, for which $V_0=0$ and $V_0=1$.
+Take any $0\le q\le p\le 1$. There are two institutions, each allowed to do nothing, with the same distance to the
+boundary, the same positions and the same law of wealth when nobody acts, with passive ruin probability $p$, and
+with $V_0=p$ for one and $V_0=q$ for the other.
 \end{proposition}
 \begin{proof}
 Let $T=1$ and let failure mean wealth at or below zero. Both hold a two-dollar position financed by one dollar of
-debt, so wealth is 1, and both face a certain return of $-75\%$. Untouched, wealth ends at $-0.5$ in both. The first
-may sell before the shock at a cost of $0.1$ and ends at $0.9$. The second is barred from trading. Every
-statistic of the untouched wealth path, including value at risk, expected shortfall and drawdown, is the same.
+debt, so wealth is 1. The return is $-75\%$ with probability $p$ and zero otherwise, so untouched wealth ends at
+$-0.5$ with probability $p$. The first institution is barred from trading, and $V_0=p$. If $p=0$ the second is the
+same. Otherwise it may place an order to sell before the return is known. With probability $1-q/p$, independent of
+the return, a buyer is found and it ends at $0.9$ after a cost of $0.1$; otherwise nothing happens. Its ruin
+probability is then $q$ if it orders and $p$ if it does not.
 \end{proof}
-
-The example is deliberately extreme. It shows that the information is missing, not how often it matters. That is an empirical
-question, and Section~\ref{sec:tests} takes it up.
+Since $V_0$ cannot exceed the passive probability when doing nothing is feasible, the interval $[0,p]$ is the whole
+range. So value at risk, expected shortfall, drawdown and every other statistic of the untouched path leave $V_0$
+free in that range. The construction is extreme on purpose. It shows that the information is missing, not how often
+it matters. That is an empirical question, taken up in Section~\ref{sec:tests}.
 
 \paragraph{A synthetic check.} In a small world where early action is costly but preserves later options, the optimal
 defense has ruin probability 0.138, a rule that acts only on the next step has 0.273, and doing nothing has
@@ -146,15 +161,18 @@ defense has ruin probability 0.138, a rule that acts only on the next step has 0
 \section{What kind of measure it is}\label{sec:axioms}
 
 The controlled ruin probability is not a coherent risk measure \citep{artzner1999coherent}. It is bounded, so adding cash cannot shift it
-one for one. The more useful question is what does hold. I solved a pension model with several liquidity routes on a
-grid and checked every pair of states, with all mixtures placed exactly on grid points.
+one for one. The more useful question is what does hold. I solved the pension model with several liquidity routes on a
+grid, for one hand-chosen stressed yield regime, and compared robust values at all pairs of states (same hedge level)
+whose midpoint is also a grid point. Monotonicity was checked between neighbouring states. For mergers, route capacities
+and collateral of two schemes were averaged and the merged scheme was solved again. ``Holds'' in
+Table~\ref{tab:axioms} is a statement about this model and grid only.
 
 \begin{table}[t]\centering\small
 \caption{Axioms checked on a solved multi-route model (robust values).}\label{tab:axioms}
-\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lccr@{}}\toprule
+\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}lccr@{}}\toprule
 Property & Holds & Largest violation & Comparisons\\\midrule
 More resources never raise ruin & yes & 0 & 918\\
-Scale invariance & yes & 0 & 1\\
+Scale invariance (by construction) & yes & 0 & 1\\
 Convexity in the state & no & 0.0908 & 4{,}035\\
 Quasi-convexity in the state & no & 0.0178 & 4{,}035\\
 Convexity under merger & no & 0.0107 & 18\\
@@ -166,7 +184,7 @@ Quasi-convexity under merger & no & 0.00007 & 18\\\bottomrule
 \includegraphics[width=\textwidth]{figs/state_map.pdf}
 \caption{The solved multi-route pension model, for the full hedge in the stressed regime. (a) The order of events within one step: the margin call is settled from posted collateral
 before cash already requested arrives. (b) Robust ruin probability at each state, by posted collateral and by the cash due next step and in two steps. $A$, $H$ and $B$ are the three
-schemes of Fig.~\ref{fig:midpoint}. (c) The ruin probability that acting removes, passive minus best defence, both under the nominal model, so that the difference cannot be negative.}
+schemes of Fig.~\ref{fig:midpoint}. (c) The ruin probability that acting removes, passive minus best defense, both under the nominal model, so that the difference cannot be negative.}
 \label{fig:statemap}
 \end{figure*}
 
@@ -178,42 +196,17 @@ collateral and cash on its way. Scheme B has collateral and nothing on its way. 
 \end{figure}
 
 Quasi-convexity is the property whose failure matters: the midpoint of two balance sheets can be riskier than either.
-In the worst case found, ruin is 0.223 at the midpoint and at most 0.205 at the ends (Fig.~\ref{fig:midpoint}). One of the two has enough
-collateral to absorb the call. The other has cash arriving in time. Halfway between them is a balance sheet with neither. Merging
-whole institutions, which also adds up their routes, almost never produces this. So the measure is an ordering of balance
-sheets that respects resources and ignores size. It should not be used to set capital by averaging.
+In the worst case found, ruin is 0.223 at the midpoint and at most 0.205 at the ends (Fig.~\ref{fig:midpoint}). One end has enough
+collateral to absorb the call. The other has cash arriving in time. Halfway between them is a balance sheet with neither.
+Merging whole institutions, which also adds up their routes, does this far less: in the 18 mergers tried, the merged scheme
+exceeded the riskier partner by at most 0.00007. So in this model the measure is an ordering of balance sheets that
+respects resources and does not depend on size. It should not be used to set capital by averaging.
 
 \section{Three tests}\label{sec:tests}
 
-Each test was given its pass condition before the results were computed, in documents kept with the code. None of them
-was registered with an outside party.
-
-\subsection{A levered retail account}
-
-The first setting is a representative account with three times leverage and a maintenance margin that rises with
-volatility, on 1{,}043 weekly dates from January 2005 to December 2024. The defense is capacity-limited selling. The controlled and passive ruin
-probabilities, and three measures of the gap between model and option-implied risk, were tested as predictors of three outcomes over
-the next 21 days, given volatility, its term slope, skew, realized volatility and the passive distance to the
-margin boundary.
-
-None of the 15 tests passed. The incremental $R^2$ never exceeded 0.018, and out of sample the additional variable made forecasts
-worse in every case. An option overlay that buys protection when the model sees more risk than the market
-earned a Sharpe ratio of 0.34 after costs, against 0.46 for a static hedge, 0.49 for a rule based on passive
-distance, and 0.58 for holding the index. Forced liquidations happened in 2.3\% of weeks, while the
-model predicted 5.0\% under the best defense and 6.9\% passively. Its Brier score is worse than always forecasting the base rate.
-
-There is a simple reason. With one constraint and one way to respond, the cushion is close to a sufficient statistic, and
-the dynamic program has nothing to add.
-
-\subsection{Pension schemes with several routes}
-
-The second setting was chosen to give the idea its best chance. Ten stylized UK pension schemes hedge liabilities with leveraged gilts and are driven by actual
-gilt yields on the same 1{,}043 dates. They have five collateral buffers and two mixes of assets. The mixes hold the same total liquid
-assets, but in one the assets settle a step later. As Proposition~\ref{prop:insuff} suggests, passive ruin is identical for the two mixes
-(0.140 on average) and robust controlled ruin is not (0.076 and 0.099).
-
-Table~\ref{tab:ldi} reports the within-date test. All variables are demeaned by date, so only the ranking of schemes on a given day matters, and
-the baseline already includes a headroom measure that counts fast-settling assets only.
+Each test was given its pass conditions before the results were computed, in documents kept with the code. None of them
+was registered with an outside party. In every application the adverse model may move 0.05 of probability from the
+other successors to the worst one, separately at each state and action, so each set $\mathcal P_t(s,a)$ holds two laws.
 
 \begin{table*}[t]\centering\small
 \caption{Pension schemes: incremental $R^2$ within date, over a baseline of headroom measures. $n=10{,}430$. The first
@@ -232,35 +225,22 @@ Passive, given controlled, nominal & 0.0043 ($2.9$) & 0.0017 ($-2.3$)\\\bottomru
 \end{tabular}
 \end{table*}
 
-All the tests against the baseline pass, but the row for passive ruin changes what they mean. A model that never acts adds more
-than the controlled one for the first outcome and more than half as much for the second. Most of the improvement therefore
-comes from putting the buffer and current volatility through a nonlinear model.
+\subsection{A levered retail account}
 
-The last three rows isolate control (Fig.~\ref{fig:summary}(b)). They were added after the other results were known. When schemes cannot defend themselves, the controlled value adds nothing to the
-passive one, as it should. When they can, it adds 0.007 to $R^2$, and the passive value then enters with a negative sign.
-So the controlled value carries information about control, in the one place where control matters, and the amount is small. The
-schemes were built to differ in settlement speed, and the second outcome is itself produced by a simulated waterfall, so this is a
-check that the model measures what it claims to. It is not evidence about real schemes.
+The first setting is a representative account with three times leverage and a maintenance margin that rises with
+volatility, on 1{,}043 weekly dates from January 2005 to December 2024. The defense is capacity-limited selling. The controlled and passive ruin
+probabilities, and three measures of the gap between model and option-implied risk, were tested as predictors of three outcomes over
+the next 21 days, given volatility, its term slope, skew, realized volatility and the passive distance to the
+margin boundary.
 
-As a timing signal the value fails here too. For a fixed scheme, 1 of 120 tests passes and the median out-of-sample gain is
-negative. A policy that de-risks when controlled ruin is high prevents 107 of 137 breaches, against 93 for the best passive rule, but
-raises many more false alarms. It is better only if a forced unwind costs more than about 69 times an unnecessary de-risking.
+None of the 15 tests passed. The incremental $R^2$ never exceeded 0.018, and out of sample the additional variable made forecasts
+worse in every case. An option overlay that buys protection when the model sees more risk than the market
+earned a Sharpe ratio of 0.34 after costs, against 0.46 for a static hedge, 0.49 for a rule based on passive
+distance, and 0.58 for holding the index. Forced liquidations happened in 2.3\% of weeks, while the
+model predicted 5.0\% with the best defense under the adverse model and 6.9\% with no action. Its Brier score is worse than always forecasting the base rate.
 
-\subsection{U.S.\ banks}
-
-The third setting is out of my hands: every FDIC-insured bank with more than \$300 million in assets, 2005 to 2024, which is
-180{,}697 bank-quarters, 4{,}584 banks and 226 failures. A run-survival model with no fitted parameters takes cash, securities by
-accounting class, capital and uninsured deposits from the quarterly reports. Securities held to maturity count as slow,
-because selling them forces the loss through capital.
-
-The mechanism is easy to see on one balance sheet (Fig.~\ref{fig:summary}(a)). Silicon Valley Bank at the end of 2022 has robust ruin 0.90. A twin that is identical
-except that all its securities are available for sale has 0.10. Passive ruin is the same for both.
-
-It does not carry over to the panel (Table~\ref{tab:bank} and Fig.~\ref{fig:summary}(c)). In the 2006--2013 wave, which has nearly all the failures, the score is close to
-chance, and capital and non-performing loans rank banks far better. Those were credit losses, and this is
-a liquidity model. In 2019--2024 the area under the curve is 0.92, but on four failures, and the uninsured deposit
-share alone reaches 0.98. In a within-quarter regression on 177{,}469 observations that includes the standard ratios, the score adds $2\times10^{-6}$
-to $R^2$ ($p=0.64$).
+A likely reason is that with one constraint and one way to respond, the cushion is close to a sufficient statistic, so
+the dynamic program has little to add.
 
 \begin{table}[t]\centering\small
 \caption{Banks: area under the ROC curve for failure within four quarters, ranking within quarter. Signs were fixed in
@@ -276,11 +256,61 @@ Uninsured deposit share & 0.350 & 0.341 & 0.203 & 0.980\\\bottomrule
 \end{tabular}
 \end{table}
 
+\subsection{Pension schemes with several routes}
+
+The second setting was chosen to give the idea its best chance: liquidity calls on leveraged gilt positions drove the
+2022 gilt crisis \citep{pinter2023anatomy}. Ten stylized UK pension schemes hedge liabilities with leveraged gilts and are driven by actual
+gilt yields on the same 1{,}043 dates. They have five collateral buffers and two mixes of assets. In normal conditions the mixes can raise the same
+total amount per step, but in one more of it settles a step later; in stressed conditions that slower mix can raise
+somewhat more (0.059 against 0.050 of assets). As Proposition~\ref{prop:insuff} allows, passive ruin is identical for
+the two mixes and robust controlled ruin is not. At the 5\% buffer, averaged over dates, passive ruin is 0.140 for both
+and robust ruin is 0.076 with the faster mix and 0.099 with the slower.
+
+Table~\ref{tab:ldi} reports the within-date test. All variables are demeaned by date, so only the ranking of schemes on a given day matters, and
+the baseline already includes a headroom measure that counts fast-settling assets only. A third outcome, the lowest
+collateral level reached, is left out of the table: the baseline alone explains 0.98 of it and no model adds more than
+0.0003.
+
+All the within-date tests against the baseline pass, but the row for passive ruin changes what they mean. A model that never acts adds more
+than the controlled one for the first outcome and more than half as much for the second. Most of the improvement therefore
+comes from putting the buffer and current volatility through a nonlinear model.
+
+The last three rows isolate control (Fig.~\ref{fig:summary}(b)). They were added after the other results were known. When schemes cannot defend themselves, the controlled value adds nothing detectable to the
+passive one, as it should. When they can, it adds 0.007 to $R^2$, and the passive value then enters with a negative sign.
+So the controlled value carries information about control in the one place where control matters, and the amount is small. The
+schemes were built to differ in settlement speed, and the second outcome is itself produced by a simulated waterfall, so this is a
+check that the model measures what it claims to. It is not evidence about real schemes.
+
+As a timing signal the value fails here too. For a fixed scheme, 1 of 120 tests passes and the median out-of-sample gain is
+negative. A policy that de-risks when nominal controlled ruin is high prevents 107 of 137 breaches, against 93 for the best
+headroom rule and 102 for the same rule applied to passive ruin, but raises many more false alarms than the headroom rule.
+It beats that rule only if one breach costs more than about 69 de-riskings. In all, three of the five conditions set for
+this test were met: the policy comparison and the fixed-scheme tests were not.
+
+\subsection{U.S.\ banks}
+
+The third setting is out of my hands: every FDIC-insured bank with more than \$300 million in assets, 2005 to 2024, which is
+180{,}697 bank-quarters, 4{,}584 banks and 226 failures. A run-survival model with no fitted parameters takes cash, securities by
+accounting class, Home Loan Bank advances and uninsured deposits from the quarterly reports, and its score is the ruin
+probability given that a run has started. Securities held to maturity count as slow and costly to sell, because selling
+them forces the loss through capital.
+
+The mechanism is easy to see on one balance sheet (Fig.~\ref{fig:summary}(a)). Silicon Valley Bank at the end of 2022 has robust ruin 0.90. A twin that is identical
+except that all its securities are available for sale has 0.10. Passive ruin is 0.96 for both.
+
+It does not carry over to the panel (Table~\ref{tab:bank} and Fig.~\ref{fig:summary}(c)). In the 2006--2013 wave, which has nearly all the failures, the score is close to
+chance, and capital and non-performing loans rank banks far better, as they do in other work on that crisis
+\citep{cole2012deja}. Those were mainly credit losses, and this is a liquidity model. In 2019--2024 the area under the curve is 0.92, but on four failures, and the uninsured deposit
+share alone reaches 0.98. In a within-quarter regression on 177{,}469 observations that includes the standard ratios, the score adds $2\times10^{-6}$
+to $R^2$ ($p=0.64$). The link between securities losses, uninsured deposits and fragility in 2023 has been documented
+directly \citep{jiang2023monetary}.
+
 \section{Discussion}
 
-The three tests agree more than they differ. Where one constraint binds, passive distance is nearly sufficient. Where several bind,
-settlement timing changes controlled ruin in a way no total-liquidity number can show, but the size of that effect in forecasting
-terms is small, and simple ratios already carry most of it. The probabilities are too high in both settings where they were compared with
+The three tests agree more than they differ. In the one-constraint account the measure added no detectable information
+to passive distance. With several routes, settlement timing changes controlled ruin in a way a total-liquidity number cannot
+show, but in forecasting terms the effect found here is small, and for banks simple ratios do as well or better where
+the sample has many failures. The probabilities are too high in both settings where they were compared with
 frequencies, by a factor of two to ten, so they should not be read as probabilities.
 
 What is left is a planning tool. For a named institution with known constraints, the recursion says which route the survival probability
@@ -288,8 +318,8 @@ depends on and what losing it would cost. The bank twins and the two pension mix
 constraint data being right, not on the measure forecasting anything.
 
 \paragraph{Limits.} The models are small and discretized, and I give no bound on the discretization error. The market kernels are fitted to trailing windows.
-The retail account and the pension schemes are constructed, so only the prices are real. The bank model uses four balance-sheet lines and one
-run process for every bank. Market-wide feedback, where many institutions use the same route at once, is implemented in the
+The retail account and the pension schemes are constructed, so only the prices are real. The bank model uses only cash, securities, advances and
+uninsured deposits, and one run process for every bank. Market-wide feedback, where many institutions use the same route at once, is implemented in the
 code but not tested here.
 
 \section*{Data and code}

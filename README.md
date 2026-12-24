@@ -7,8 +7,9 @@ having.
 
 ![Three panels. a: in the model, Silicon Valley Bank at the end of 2022 has a 96% chance of ruin if it does nothing and 90% if it defends itself. With the same bonds available for sale it is 96% and 10%. b: for pension schemes, control adds nothing when they cannot act and 0.69 points of R-squared when they can. c: ranking of failed banks, where the controlled ruin measure is near chance in 2006–2013 and simple ratios do far better.](figures/summary.png)
 
-**The mechanism is real. As a forecasting tool the measure is not supported.** It failed two of three tests
-on market and bank data, and passed the third only for ranking stylized schemes on a given day.
+**The mechanism is real. As a forecasting tool the measure is not supported.** It failed the retail and bank
+tests. The pension test met three of its five conditions: the measure ranks stylized schemes on a given day, but
+it does not time them.
 
 The paper is [paper/main.pdf](paper/main.pdf). It is a working paper and has not been peer reviewed.
 
@@ -30,9 +31,9 @@ the ability to respond is worth. The recursion is standard; the paper cites wher
 |---|---|
 | Theorem 1 | The recursion gives the smallest ruin probability, and a simple policy attains it. |
 | Theorem 2 | The same with an adversarial model, when the uncertainty is separate for each state and action. |
-| Proposition 2 | No statistic of the undefended wealth path determines the answer. |
+| Proposition 2 | No statistic of the undefended wealth path determines the answer: it can be anything from zero up to the undefended ruin probability. |
 
-A search of one solved model shows that the measure is monotone and ignores size, but the midpoint of two
+A search of one solved model shows that the measure is monotone there and does not depend on size, but the midpoint of two
 balance sheets can be riskier than either. It orders balance sheets. It is not a coherent risk measure.
 
 ## What the data show
@@ -41,7 +42,7 @@ balance sheets can be riskier than either. It orders balance sheets. It is not a
 |---|---|
 | Levered retail account, 1,043 weeks | 0 of 15 tests passed. An option overlay built on it lost to simpler rules in backtest. |
 | Ten stylized pension schemes on UK gilt yields | It ranks schemes within a date. Much of that comes from the passive model. As a timing signal it fails 119 of 120 tests. |
-| 4,584 U.S. banks, 226 failures | It adds nothing to standard ratios (p = 0.64). In 2019–2024 it ranks failures well, but there are only four. |
+| 4,584 U.S. banks, 226 failures | It adds nothing detectable to standard ratios (p = 0.64). In 2019–2024 it ranks failures well, but there are only four. |
 
 Panel b of the figure separates control from the rest of the model. Control adds information only for
 the outcome in which the schemes act. That outcome is simulated, so this checks that the model measures what
