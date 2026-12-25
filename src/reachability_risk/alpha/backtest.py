@@ -96,7 +96,7 @@ class CausalRanker:
     normal quantile keeps the output on the same scale as a z-score without
     inheriting that pathology.
 
-    This is a *post-hoc* alternative to the pre-registered standardizer.  It is
+    This is a *post-hoc* alternative to the pre-stated standardizer.  It is
     reported as a diagnostic and does not feed the headline verdict.
     """
 

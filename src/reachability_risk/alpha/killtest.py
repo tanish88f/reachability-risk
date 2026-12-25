@@ -3,7 +3,7 @@
 K7 asks whether the enforced-wealth reachability value carries information a
 passive distance-to-boundary statistic does not already have.  K8 asks whether
 the probability it reports means anything on a probability scale.  Both are
-pre-existing gates in ``docs/KILL_GATE_LEDGER.md``; this module does not invent
+pre-existing gates in ``registration/KILL_GATE_LEDGER.md``; this module does not invent
 new ones or soften the old ones.
 
 The restricted model is deliberately strong.  It contains the level of implied

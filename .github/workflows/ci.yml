@@ -3,7 +3,7 @@ on:
   push:
   pull_request:
 jobs:
-  checks:
+  python:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -13,7 +13,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install -e ".[dev,alpha]"
-      - run: python -m pytest -q
-      - run: python run_within_date_check.py
-      - run: python plots.py
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - run: python reproduce.py
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true

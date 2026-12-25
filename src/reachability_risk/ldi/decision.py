@@ -1,6 +1,6 @@
 """Decision-loss comparison for the pension/LDI kill test.
 
-``EMPIRICAL_PROTOCOL.md`` asks for decision value, not only for a better
+``registration/EMPIRICAL_PROTOCOL.md`` asks for decision value, not only for a better
 regression.  The decision here is the one a scheme actually faces: whether to
 pre-emptively de-risk this week, paying a known drag, to avoid a forced
 close-out of the liability hedge whose cost is far larger.

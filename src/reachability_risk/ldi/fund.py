@@ -19,9 +19,7 @@ The consequence is that the survival state contains a *pipeline* -- cash already
 requested but not yet arrived -- and cash in the pipeline does not pay today's
 call.  Two schemes with identical total liquid assets and identical collateral
 headroom therefore have different survival probabilities if their assets sit
-behind different settlement lags.  That is the counterexample of ``THEORY.md``
-§K2 written in the institutional structure of an actual pension scheme, and it
-is the thing a scalar headroom statistic cannot represent.
+behind different settlement lags, although their untouched paths are the same.
 
 Nothing here asserts that the difference is *large*.  Measuring it is the point.
 """

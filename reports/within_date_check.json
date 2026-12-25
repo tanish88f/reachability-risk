@@ -7,58 +7,58 @@
     },
     "add controlled, nominal": {
       "delta_r2": 0.034261,
-      "t": 7.914346
+      "t": 7.914319
     },
     "add controlled, robust": {
-      "delta_r2": 0.033782,
-      "t": 8.193333
+      "delta_r2": 0.033781,
+      "t": 8.193492
     },
     "add controlled, nominal, given passive": {
       "delta_r2": 0.000315,
-      "t": 0.704398
+      "t": 0.704396
     },
     "add passive, given controlled, nominal": {
       "delta_r2": 0.004345,
-      "t": 2.920093
+      "t": 2.920116
     },
     "add controlled, robust, given passive": {
       "delta_r2": 4.1e-05,
-      "t": -0.2753
+      "t": -0.275296
     },
     "add passive, given controlled, robust": {
       "delta_r2": 0.00455,
-      "t": 3.041866
+      "t": 3.042347
     }
   },
   "breach, fixed waterfall": {
-    "baseline_r2": 0.043308,
+    "baseline_r2": 0.043193,
     "add passive": {
       "delta_r2": 0.006868,
-      "t": 3.892403
+      "t": 3.892405
     },
     "add controlled, nominal": {
-      "delta_r2": 0.012122,
-      "t": 4.198441
+      "delta_r2": 0.012125,
+      "t": 4.197907
     },
     "add controlled, robust": {
-      "delta_r2": 0.010011,
-      "t": 4.124724
+      "delta_r2": 0.010002,
+      "t": 4.122165
     },
     "add controlled, nominal, given passive": {
-      "delta_r2": 0.006915,
-      "t": 3.505296
+      "delta_r2": 0.00692,
+      "t": 3.505418
     },
     "add passive, given controlled, nominal": {
-      "delta_r2": 0.00166,
-      "t": -2.309873
+      "delta_r2": 0.001663,
+      "t": -2.311308
     },
     "add controlled, robust, given passive": {
-      "delta_r2": 0.00464,
-      "t": 3.492453
+      "delta_r2": 0.004619,
+      "t": 3.485449
     },
     "add passive, given controlled, robust": {
-      "delta_r2": 0.001497,
-      "t": -2.549909
+      "delta_r2": 0.001485,
+      "t": -2.54231
     }
   }
 }

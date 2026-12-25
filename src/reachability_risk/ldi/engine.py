@@ -1,10 +1,7 @@
 """Multi-route enforced-wealth reachability for a hedged pension scheme.
 
-This is the first place in the repository where the route topology of
-:mod:`reachability_risk.network` is used to define the action correspondence of
-the finite-state solver rather than being audited on its own.  ``NOVELTY_BOUNDARY``
-§2.3 names that integration as the main novelty candidate; this module is what
-it costs to actually build it, and the kill test is what it is worth.
+The routes of :mod:`reachability_risk.network` define the feasible actions of the
+finite-state solver.
 
 State
 -----

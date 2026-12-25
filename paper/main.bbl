@@ -1,4 +1,4 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -68,6 +68,12 @@ Giordano Pola and Gianni Pola.
 \newblock \emph{IEEE Transactions on Control Systems Technology}, 20\penalty0
   (1):\penalty0 189--195, 2012.
 \newblock \doi{10.1109/TCST.2010.2103379}.
+
+\bibitem[Vinod and Oishi(2021)]{vinod2021stochastic}
+Abraham~P. Vinod and Meeko M.~K. Oishi.
+\newblock Stochastic reachability of a target tube: Theory and computation.
+\newblock \emph{Automatica}, 125:\penalty0 109458, 2021.
+\newblock \doi{10.1016/j.automatica.2020.109458}.
 
 \bibitem[Young(2004)]{young2004optimal}
 Virginia~R. Young.

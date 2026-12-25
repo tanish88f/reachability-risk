@@ -1,11 +1,8 @@
 """Which axioms the enforced-ruin measure actually satisfies.
 
-``NOVELTY_BOUNDARY.md`` §7.8 forbids claiming that the reported probability is a
-coherent risk measure, on the general ground that an exit probability need not
-satisfy cash invariance, convexity, subadditivity, or positive homogeneity.
-That is a statement about what *may* fail.  This module establishes what does
-fail, on the project's own models, with explicit numerical witnesses -- and what
-holds, which is the more useful half.
+An exit probability need not satisfy cash invariance, convexity, subadditivity
+or positive homogeneity.  This module searches a solved model for which of these
+fail, with numerical witnesses, and which hold.
 
 The classical axioms are stated for a functional of a random loss in money
 units.  The enforced-ruin value is a functional of a *state* and a *controlled

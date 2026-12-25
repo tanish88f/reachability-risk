@@ -2,6 +2,7 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.lake/
 *.aux
 *.log
 *.out
@@ -10,13 +11,7 @@ venv/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-build/
-dist/
-*.egg-info/
 data/raw/
+data/uk/
 data/fdic/
-reports/*panel*.csv
-reports/*checkpoints/
-reports/alpha_*.csv
-reports/*.jsonl
-crucible.json
+reports/rerun/

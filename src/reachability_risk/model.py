@@ -378,7 +378,7 @@ class EnforcedWealthModel:
         final_cash = cash_before_redemption - redemption
         # The external drain is common to the counterfactual and enforced
         # ledgers.  Only forced actions and their costs are suppressed in the
-        # shadow comparator, matching the pathwise wedge proved in THEORY.md.
+        # shadow comparator, so the two ledgers differ only by what acting does.
         shadow_cash = shadow_cash_before_redemption - step.shadow_redemption_due
         candidate = PortfolioState(
             t=state.t + 1,

@@ -1,4 +1,4 @@
-"""Pre-registered configuration for the retail convexity-alpha study.
+"""Pre-stated configuration for the retail convexity-alpha study.
 
 Every free parameter of the study lives in this module.  The values were fixed
 *before* any backtest was executed, and the count of distinct configurations
@@ -23,7 +23,7 @@ CALENDAR_DAYS_PER_YEAR = 365.25
 #: the trial count of the deflated Sharpe ratio, which charges the headline
 #: Sharpe for the size of the search that produced it.
 #:
-#: The accounting: three pre-registered rules (static, passive distance,
+#: The accounting: three pre-stated rules (static, passive distance,
 #: enforced gap); four post-hoc diagnostic variants (orthogonalized gap,
 #: like-for-like passive gap, volatility-matched enforcement gap, sign-reversed
 #: gap, rank-standardized gap, rank-standardized passive gap); the levered book
@@ -66,7 +66,7 @@ class RetailPortfolioSpec:
 
         Exchange span-style requirements scale with recent volatility.  This is
         the retail instance of the margin/liquidity feedback channel described
-        in ``docs/THEORY.md``; it is the reason the boundary is reachable at
+        in the paper; it is the reason the boundary is reachable at
         all.
         """
 
@@ -79,7 +79,7 @@ class RetailPortfolioSpec:
 
 @dataclass(frozen=True, slots=True)
 class AlphaConfig:
-    """Pre-registered study configuration."""
+    """Pre-stated study configuration."""
 
     start_date: str = "2005-01-01"
     end_date: str = "2024-12-31"

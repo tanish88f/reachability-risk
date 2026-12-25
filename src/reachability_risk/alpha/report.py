@@ -50,7 +50,7 @@ def decide(
     *,
     sharpe_target: float = 1.5,
 ) -> Verdict:
-    """Apply the pre-registered success criteria without discretion."""
+    """Apply the pre-stated success criteria without discretion."""
 
     dynamic = summary.loc["enforced_gap"]
     static = summary.loc["static_convexity"]
@@ -108,9 +108,9 @@ def decide(
     )
     supported = all(met for _, met, _ in conditions)
     headline = (
-        "PROBABLE BUT NOT GUARANTEED: every pre-registered condition held."
+        "PROBABLE BUT NOT GUARANTEED: every pre-stated condition held."
         if supported
-        else "NOT SUPPORTED: the alpha hypothesis fails at least one pre-registered condition."
+        else "NOT SUPPORTED: the alpha hypothesis fails at least one pre-stated condition."
     )
     return Verdict(alpha_supported=supported, headline=headline, conditions=conditions)
 
@@ -374,7 +374,7 @@ def render_report(
     add("comes from the run whose provenance hashes appear in the last section.")
     add("")
 
-    add("## 1. Pre-registered success criteria")
+    add("## 1. Pre-stated success criteria")
     add("")
     add("| Condition | Met | Evidence |")
     add("|---|---|---|")
@@ -454,7 +454,7 @@ def render_report(
             "volatility complex is projected out using only prior data. "
             "`gap_passive_posthoc` is the like-for-like divergence — the model's "
             "*passive* ruin probability minus the market's, both for the same "
-            "undefended event — which the pre-registered headline gap does not "
+            "undefended event — which the pre-stated headline gap does not "
             "compute, because it subtracts an actively defended model probability "
             "from a passive market one. `gap_sign_reversed_posthoc` exists to "
             "distinguish a signal with no information from one with information "

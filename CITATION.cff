@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the paper and the software release."
 title: "Controlled Ruin Under Binding Constraints: What Passive Distance Misses, and When It Matters"
 type: software
-version: "0.2.0"
+version: "1.0.0"
 authors:
   - given-names: "Tanish"
     family-names: "Singh"
@@ -17,8 +17,9 @@ keywords:
   - margin and collateral
   - bank failures
 abstract: >-
-  Code, saved results and paper on the smallest ruin probability an institution can reach under its
-  constraints, with three empirical tests. It is not supported as a forecasting tool.
+  Paper, code, saved results and Lean proofs on the smallest ruin probability an institution can reach under its
+  constraints: the interval left open by the untouched wealth path, a failure of averaging with an
+  all-or-nothing credit line, and three empirical tests in which the value is not supported as a forecasting tool.
 # reserved, not active yet: doi: "10.6084/m9.figshare.35469007"
 preferred-citation:
   type: article

@@ -5,7 +5,7 @@ on or before that date; the only forward-looking columns are explicitly named
 ``forward_*`` and exist solely as regression targets, never as inputs.
 
 The panel is the expensive artifact of the study, so it is cached with a
-provenance digest covering both the data manifest and the pre-registered
+provenance digest covering both the data manifest and the pre-stated
 configuration.  A cached panel is reused only when both match.
 """
 

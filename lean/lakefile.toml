@@ -1,0 +1,18 @@
+name = "ControlledRuin"
+version = "1.0.0"
+defaultTargets = ["ControlledRuin", "Axioms"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ControlledRuin"
+
+[[lean_lib]]
+name = "Axioms"

@@ -1,4 +1,4 @@
-"""Pre-registered configuration for the pension/LDI multi-route kill test.
+"""Pre-stated configuration for the pension/LDI multi-route kill test.
 
 Fixed before the panel was solved.  The value of every parameter is hashed into
 the panel provenance, and the count of evaluated configurations is declared for
@@ -20,7 +20,7 @@ LDI_CONFIGURATIONS_TRIED = 8
 
 @dataclass(frozen=True, slots=True)
 class LDIConfig:
-    """Pre-registered study configuration."""
+    """Pre-stated study configuration."""
 
     start_date: str = "2005-01-01"
     end_date: str = "2024-12-31"
